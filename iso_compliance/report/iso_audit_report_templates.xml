@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_iso_audit_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Audit Report: <span t-field="o.name"/></h2>
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <td><strong>Type:</strong> <span t-field="o.audit_type"/></td>
+                                <td><strong>Standard:</strong> <span t-field="o.standard"/></td>
+                                <td><strong>Status:</strong> <span t-field="o.state"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lead Auditor:</strong> <span t-field="o.auditor_id.name"/></td>
+                                <td><strong>Date Scheduled:</strong> <span t-field="o.date_scheduled"/></td>
+                                <td><strong>Compliance Rate:</strong> <span t-field="o.compliance_rate" t-options="{'widget': 'float', 'precision': 1}"/>%</td>
+                            </tr>
+                        </table>
+
+                        <h4>Scope</h4>
+                        <p t-field="o.scope"/>
+
+                        <h4>Checklist Results</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Clause</th>
+                                    <th>Question</th>
+                                    <th>Result</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.clause_id.name"/></td>
+                                    <td><span t-field="line.question"/></td>
+                                    <td><span t-field="line.result"/></td>
+                                    <td><span t-field="line.notes"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Non-Conformances Raised</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.ncr_ids" t-as="ncr">
+                                    <td><span t-field="ncr.name"/></td>
+                                    <td><span t-field="ncr.severity"/></td>
+                                    <td><span t-field="ncr.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-call="iso_compliance.report_iso_signature_block"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

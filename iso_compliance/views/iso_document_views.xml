@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_document_list" model="ir.ui.view">
+        <field name="name">iso.document.list</field>
+        <field name="model">iso.document</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="current_version_number"/>
+                <field name="responsible_id"/>
+                <field name="review_date"/>
+                <field name="training_rate" widget="progressbar" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state in ('review', 'pending_approval')"
+                       decoration-success="state == 'approved'"
+                       decoration-muted="state == 'obsolete'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_document_acknowledgment_list" model="ir.ui.view">
+        <field name="name">iso.document.acknowledgment.list</field>
+        <field name="model">iso.document.acknowledgment</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="document_id"/>
+                <field name="version_id"/>
+                <field name="user_id"/>
+                <field name="date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_document_search" model="ir.ui.view">
+        <field name="name">iso.document.search</field>
+        <field name="model">iso.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="responsible_id"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="In Review" name="review" domain="[('state', '=', 'review')]"/>
+                <filter string="Pending Approval" name="pending_approval" domain="[('state', '=', 'pending_approval')]"/>
+                <separator/>
+                <filter string="My Training To Do" name="my_training" domain="[('is_training_pending_for_me', '=', True)]"/>
+                <group>
+                    <filter string="Category" name="group_category" context="{'group_by': 'category'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_iso_document_form" model="ir.ui.view">
+        <field name="name">iso.document.form</field>
+        <field name="model">iso.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit_review" type="object" string="Submit for Review" class="oe_highlight" invisible="state != 'draft'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_complete_review" type="object" string="Review Complete" class="oe_highlight" invisible="state != 'review'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight" invisible="state != 'pending_approval'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_new_version" type="object" string="Revise (New Version)" invisible="state != 'approved'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_obsolete" type="object" string="Mark Obsolete" invisible="state == 'obsolete'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state not in ('review', 'pending_approval', 'obsolete')" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_view_document" type="object" string="View Document" icon="fa-eye"
+                            invisible="not effective_version_id"/>
+                    <button name="action_acknowledge" type="object" string="Acknowledge (I have read and understood)"
+                            class="oe_highlight" invisible="not effective_version_id or is_acknowledged_by_me"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,review,pending_approval,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_audit_trail" type="object" class="oe_stat_button" icon="fa-shield"
+                                invisible="not iso_trail_count">
+                            <field name="iso_trail_count" widget="statinfo" string="Audit Trail"/>
+                        </button>
+                        <button name="action_view_training_status" type="object" class="oe_stat_button" icon="fa-graduation-cap"
+                                invisible="not training_required_count" groups="iso_compliance.group_iso_auditor">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="training_done_count"/> / <field name="training_required_count"/></span>
+                                <span class="o_stat_text">Trained</span>
+                            </div>
+                        </button>
+                        <button name="action_view_acknowledgments" type="object" class="oe_stat_button" icon="fa-check-square-o">
+                            <field name="ack_count" widget="statinfo" string="Acknowledgments"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Document title" readonly="iso_is_locked"/></h1>
+                        <h3>
+                            <field name="reference" readonly="1" class="oe_inline"/>
+                            <span class="text-muted ms-2">v</span><field name="current_version_number" readonly="1" class="oe_inline"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category" readonly="iso_is_locked"/>
+                            <field name="clause_ids" widget="many2many_tags" readonly="iso_is_locked"/>
+                            <field name="responsible_id"/>
+                            <field name="reviewer_id"/>
+                            <field name="approver_id"/>
+                        </group>
+                        <group>
+                            <field name="review_date"/>
+                            <field name="effective_version_id" readonly="1"
+                                   invisible="not effective_version_id or effective_version_id == current_version_id"
+                                   help="The approved revision in force while the new revision is being drafted and reviewed."/>
+                            <field name="is_acknowledged_by_me" invisible="1"/>
+                            <field name="iso_is_locked" invisible="1"/>
+                        </group>
+                    </group>
+                    <group invisible="state not in ('review', 'pending_approval')">
+                        <field name="review_notes" placeholder="Reviewer comments..."/>
+                    </group>
+                    <notebook>
+                        <page string="Versions">
+                            <field name="version_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="version_number" readonly="is_frozen"/>
+                                    <field name="date" readonly="is_frozen"/>
+                                    <field name="author_id" readonly="is_frozen"/>
+                                    <field name="change_notes" readonly="is_frozen"/>
+                                    <field name="attachment" widget="binary" filename="attachment_filename" readonly="is_frozen"
+                                           groups="iso_compliance.group_iso_document_file"/>
+                                    <field name="attachment_filename" column_invisible="1"
+                                           groups="iso_compliance.group_iso_document_file"/>
+                                    <field name="attachment_filename" string="File" readonly="1"
+                                           groups="!iso_compliance.group_iso_document_file"/>
+                                    <field name="has_file" column_invisible="1"/>
+                                    <field name="can_view_file" column_invisible="1"/>
+                                    <button name="action_view_file" type="object" icon="fa-eye" title="View in browser"
+                                            invisible="not can_view_file"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'effective'"
+                                           decoration-muted="state == 'superseded'"/>
+                                    <field name="is_frozen" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Training" name="training">
+                            <group>
+                                <group>
+                                    <field name="audience_ids" widget="many2many_tags"/>
+                                    <field name="required_user_ids" widget="many2many_tags"/>
+                                </group>
+                                <group invisible="not training_required_count">
+                                    <field name="training_rate" widget="progressbar"/>
+                                </group>
+                            </group>
+                            <div invisible="not training_pending_ids">
+                                <h5>Not yet acknowledged (version in force)</h5>
+                                <field name="training_pending_ids" widget="many2many_tags" readonly="1"/>
+                            </div>
+                        </page>
+                        <page string="Acknowledgments">
+                            <field name="ack_ids">
+                                <list create="0" delete="0">
+                                    <field name="user_id"/>
+                                    <field name="version_id"/>
+                                    <field name="date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iso_document" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">iso.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first controlled document</p>
+        </field>
+    </record>
+</odoo>

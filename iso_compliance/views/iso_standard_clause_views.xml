@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_standard_clause_list" model="ir.ui.view">
+        <field name="name">iso.standard.clause.list</field>
+        <field name="model">iso.standard.clause</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="standard"/>
+                <field name="code"/>
+                <field name="title"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_standard_clause_form" model="ir.ui.view">
+        <field name="name">iso.standard.clause.form</field>
+        <field name="model">iso.standard.clause</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_evidence_documents" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="doc_count" widget="statinfo" string="Documents"/>
+                        </button>
+                        <button name="action_view_evidence_audits" type="object" class="oe_stat_button" icon="fa-search">
+                            <field name="audit_finding_count" widget="statinfo" string="NC Findings"/>
+                        </button>
+                        <button name="action_view_evidence_ncrs" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="open_ncr_count" widget="statinfo" string="Open NCRs"/>
+                        </button>
+                        <button name="action_view_evidence_risks" type="object" class="oe_stat_button" icon="fa-bolt">
+                            <field name="risk_count" widget="statinfo" string="Open Risks"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="standard"/>
+                            <field name="code"/>
+                            <field name="title"/>
+                            <field name="description"/>
+                            <field name="predecessor_ids" widget="many2many_tags"
+                                   invisible="not predecessor_ids and standard != 'iso9001_2026'"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Certification Readiness">
+                            <field name="readiness" widget="badge"
+                                   decoration-success="readiness == 'ready'"
+                                   decoration-warning="readiness == 'partial'"
+                                   decoration-danger="readiness == 'gap'"
+                                   decoration-muted="readiness == 'excluded'"/>
+                            <field name="readiness_notes"/>
+                            <field name="last_audit_date"/>
+                            <field name="objective_count"/>
+                            <field name="applicable"/>
+                            <field name="exclusion_justification" invisible="applicable"
+                                   required="not applicable"
+                                   placeholder="Why this requirement does not apply to your scope (ISO 9001 clause 4.3)"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_iso_clause_readiness_list" model="ir.ui.view">
+        <field name="name">iso.standard.clause.readiness.list</field>
+        <field name="model">iso.standard.clause</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" expand="1" decoration-muted="not applicable">
+                <field name="standard" column_invisible="1"/>
+                <field name="code"/>
+                <field name="title"/>
+                <field name="readiness" widget="badge"
+                       decoration-success="readiness == 'ready'"
+                       decoration-warning="readiness == 'partial'"
+                       decoration-danger="readiness == 'gap'"
+                       decoration-muted="readiness == 'excluded'"/>
+                <field name="readiness_notes"/>
+                <field name="doc_count"/>
+                <field name="last_audit_date"/>
+                <field name="audit_finding_count" optional="show"/>
+                <field name="open_ncr_count"/>
+                <field name="risk_count" optional="show"/>
+                <field name="objective_count" optional="hide"/>
+                <field name="applicable" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_clause_readiness_search" model="ir.ui.view">
+        <field name="name">iso.standard.clause.readiness.search</field>
+        <field name="model">iso.standard.clause</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Ready" name="ready" domain="[('readiness', '=', 'ready')]"/>
+                <filter string="Partial" name="partial" domain="[('readiness', '=', 'partial')]"/>
+                <filter string="Gap" name="gap" domain="[('readiness', '=', 'gap')]"/>
+                <separator/>
+                <filter string="Applicable" name="applicable" domain="[('applicable', '=', True)]"/>
+                <filter string="Excluded" name="excluded" domain="[('applicable', '=', False)]"/>
+                <separator/>
+                <filter string="Standards In Use" name="in_use" domain="[('standard_in_use', '=', True)]"/>
+                <separator/>
+                <filter string="ISO 9001:2026" name="iso9001_2026" domain="[('standard', '=', 'iso9001_2026')]"/>
+                <filter string="ISO 9001:2015" name="iso9001" domain="[('standard', '=', 'iso9001')]"/>
+                <filter string="ISO 14001" name="iso14001" domain="[('standard', '=', 'iso14001')]"/>
+                <filter string="ISO 45001" name="iso45001" domain="[('standard', '=', 'iso45001')]"/>
+                <group>
+                    <filter string="Standard" name="group_standard" context="{'group_by': 'standard'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_iso_clause_readiness" model="ir.actions.act_window">
+        <field name="name">Certification Readiness</field>
+        <field name="res_model">iso.standard.clause</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_iso_clause_readiness_list"/>
+        <field name="search_view_id" ref="view_iso_clause_readiness_search"/>
+        <field name="context">{'search_default_group_standard': 1, 'search_default_applicable': 1, 'search_default_in_use': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No clauses yet</p>
+            <p>Each clause shows its live evidence: effective documents, when it was last audited,
+               open non-conformances and risks, and whether it is ready for a certification audit.</p>
+        </field>
+    </record>
+
+    <record id="action_iso_standard_clause" model="ir.actions.act_window">
+        <field name="name">Standard Clauses</field>
+        <field name="res_model">iso.standard.clause</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

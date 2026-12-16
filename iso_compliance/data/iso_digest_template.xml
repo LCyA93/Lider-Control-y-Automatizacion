@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="weekly_digest_body">
+        <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto;">
+            <h2 style="color:#1B4D3E;">ISO Compliance — Weekly Digest</h2>
+            <table style="width:100%; border-collapse: collapse;">
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>Open NCRs</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;" t-esc="data['open_ncrs']"/>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>Critical Open NCRs</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;" t-esc="data['critical_open']"/>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>CAPA Overdue for Verification</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;" t-esc="data['overdue_capas']"/>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>Audits Due / In Progress</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;">
+                        <t t-esc="data['audits_due']"/> due, <t t-esc="data['audits_in_progress']"/> in progress
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>Documents Due Review</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;" t-esc="data['docs_review_due']"/>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>NCR Closure Rate</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><t t-esc="data['compliance_rate']"/>%</td>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>High/Critical Open Risks</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;" t-esc="data['open_risks_high']"/>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>Objectives Off Track</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;" t-esc="data['objectives_off_track']"/>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>Overdue Customer Complaints</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;" t-esc="data['overdue_complaints']"/>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>Equipment Overdue Calibration</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;" t-esc="data['equipment_overdue']"/>
+                </tr>
+                <tr>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><strong>Cost of Quality</strong></td>
+                    <td style="padding:8px; border:1px solid #e0e0e0;"><t t-esc="data['currency_symbol']"/><t t-esc="data['total_copq']"/></td>
+                </tr>
+            </table>
+            <p style="color:#6b7280; font-size:12px; margin-top:16px;">
+                Log in to Odoo → ISO Compliance → Dashboard for full details.
+            </p>
+        </div>
+    </template>
+</odoo>

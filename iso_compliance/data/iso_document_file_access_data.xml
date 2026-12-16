@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- On install every ISO user may download document files; enabling "View-only
+         controlled documents" in Settings withdraws that right. Not re-applied on update so
+         the setting is kept. -->
+    <function model="iso.document.version" name="_iso_default_file_access"/>
+</odoo>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_capa_effectiveness_check" model="ir.cron">
+        <field name="name">ISO Compliance: CAPA Effectiveness Check Reminder</field>
+        <field name="model_id" ref="model_iso_capa"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_effectiveness_due()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_document_review_reminder" model="ir.cron">
+        <field name="name">ISO Compliance: Document Review Reminder</field>
+        <field name="model_id" ref="model_iso_document"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_review_due()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_complaint_sla_breach" model="ir.cron">
+        <field name="name">ISO Compliance: Customer Complaint SLA Breach Check</field>
+        <field name="model_id" ref="model_iso_complaint"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_sla_breach()</field>
+        <field name="interval_number">4</field>
+        <field name="interval_type">hours</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_equipment_calibration_due" model="ir.cron">
+        <field name="name">ISO Compliance: Equipment Calibration Due Reminder</field>
+        <field name="model_id" ref="model_iso_equipment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_calibration_due()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_weekly_digest" model="ir.cron">
+        <field name="name">ISO Compliance: Weekly Digest Email</field>
+        <field name="model_id" ref="model_iso_ncr"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_weekly_digest()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_training_reminders" model="ir.cron">
+        <field name="name">ISO Compliance: Document Training Reminders</field>
+        <field name="model_id" ref="model_iso_document"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_training_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

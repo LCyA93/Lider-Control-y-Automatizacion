@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_audit_template_list" model="ir.ui.view">
+        <field name="name">iso.audit.template.list</field>
+        <field name="model">iso.audit.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="standard"/>
+                <field name="line_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_template_form" model="ir.ui.view">
+        <field name="name">iso.audit.template.form</field>
+        <field name="model">iso.audit.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="standard"/>
+                        <field name="active"/>
+                        <field name="description"/>
+                    </group>
+                    <notebook>
+                        <page string="Checklist Questions">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="clause_id"/>
+                                    <field name="question"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iso_audit_template" model="ir.actions.act_window">
+        <field name="name">Audit Templates</field>
+        <field name="res_model">iso.audit.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

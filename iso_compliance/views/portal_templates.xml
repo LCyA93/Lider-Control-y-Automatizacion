@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_iso_complaint" name="Complaints in Portal My Home"
+              customize_show="True" inherit_id="portal.portal_my_home" priority="60">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_service_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_service_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Complaints</t>
+                <t t-set="url" t-value="'/my/complaints'"/>
+                <t t-set="text">Track your submitted complaints</t>
+                <t t-set="placeholder_count" t-value="'complaint_count'"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_my_complaints" name="My Complaints">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Complaints</t>
+            </t>
+            <div class="mb-3">
+                <a href="/my/complaints/new" class="btn btn-primary">New Complaint</a>
+            </div>
+            <t t-if="not complaints">
+                <div class="alert alert-warning" role="alert">
+                    You have not submitted any complaints.
+                </div>
+            </t>
+            <t t-if="complaints" t-call="portal.portal_table">
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="complaints" t-as="complaint">
+                        <td>
+                            <a t-attf-href="/my/complaints/#{complaint.id}"><span t-field="complaint.name"/></a>
+                        </td>
+                        <td><span t-field="complaint.subject"/></td>
+                        <td><span t-field="complaint.date_received"/></td>
+                        <td><span t-field="complaint.state"/></td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_my_complaint" name="My Complaint">
+        <t t-call="portal.portal_layout">
+            <t t-set="title" t-value="object.name"/>
+            <div class="o_portal_my_doc_table">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h4>
+                            <span t-field="object.name"/> — <span t-field="object.subject"/>
+                        </h4>
+                        <span class="badge text-bg-secondary" t-field="object.state"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Date Received:</strong> <span t-field="object.date_received"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Severity:</strong> <span t-field="object.severity"/>
+                    </div>
+                </div>
+                <div class="row mt-3" t-if="not is_html_empty(object.description)">
+                    <div class="col-12">
+                        <h5>Description</h5>
+                        <hr class="mt-1 mb-2"/>
+                        <p t-field="object.description"/>
+                    </div>
+                </div>
+                <div class="row mt-3" t-if="object.state in ('resolved', 'closed') and object.resolution_notes">
+                    <div class="col-12">
+                        <h5>Resolution</h5>
+                        <hr class="mt-1 mb-2"/>
+                        <p t-field="object.resolution_notes"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_new_complaint" name="Submit a Complaint">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">New Complaint</t>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div t-if="error" class="alert alert-danger" role="alert">
+                        <t t-esc="error_message"/>
+                    </div>
+                    <form action="/my/complaints/submit" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="subject" name="subject" required="required"/>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="5"/>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

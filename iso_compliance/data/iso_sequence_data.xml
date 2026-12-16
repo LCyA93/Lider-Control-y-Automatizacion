@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_iso_audit" model="ir.sequence">
+        <field name="name">ISO Audit</field>
+        <field name="code">iso.audit</field>
+        <field name="prefix">AUD/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_iso_ncr" model="ir.sequence">
+        <field name="name">ISO Non-Conformance Report</field>
+        <field name="code">iso.ncr</field>
+        <field name="prefix">NCR/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_iso_capa" model="ir.sequence">
+        <field name="name">ISO CAPA</field>
+        <field name="code">iso.capa</field>
+        <field name="prefix">CAPA/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_iso_risk" model="ir.sequence">
+        <field name="name">ISO Risk / Opportunity</field>
+        <field name="code">iso.risk</field>
+        <field name="prefix">RISK/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_iso_complaint" model="ir.sequence">
+        <field name="name">ISO Customer Complaint</field>
+        <field name="code">iso.complaint</field>
+        <field name="prefix">COMP/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_iso_management_review" model="ir.sequence">
+        <field name="name">ISO Management Review</field>
+        <field name="code">iso.management.review</field>
+        <field name="prefix">MRV/%(year)s/</field>
+        <field name="padding">3</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_iso_equipment" model="ir.sequence">
+        <field name="name">ISO Equipment</field>
+        <field name="code">iso.equipment</field>
+        <field name="prefix">EQ/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_iso_document" model="ir.sequence">
+        <field name="name">ISO Controlled Document</field>
+        <field name="code">iso.document</field>
+        <field name="prefix">DOC/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

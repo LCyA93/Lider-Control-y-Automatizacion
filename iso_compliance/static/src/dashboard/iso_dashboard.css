@@ -1,0 +1,108 @@
+.o_iso_dashboard {
+    padding: 24px;
+    overflow-y: auto;
+    height: 100%;
+}
+
+.o_iso_dashboard_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.o_iso_dashboard_actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.o_iso_period_select {
+    width: auto;
+}
+
+.o_iso_kpi_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.o_iso_kpi_card {
+    flex: 1 1 160px;
+    background: var(--o-view-background-color, #fff);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease;
+}
+
+.o_iso_kpi_card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.o_iso_kpi_value {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.o_iso_kpi_label {
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.o_iso_kpi_danger .o_iso_kpi_value { color: #EF4444; }
+.o_iso_kpi_warning .o_iso_kpi_value { color: #F59E0B; }
+.o_iso_kpi_success .o_iso_kpi_value { color: #10B981; }
+
+.o_iso_chart_row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.o_iso_chart_card {
+    flex: 2 1 420px;
+    background: var(--o-view-background-color, #fff);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.o_iso_chart_card_small {
+    flex: 1 1 260px;
+}
+
+.o_iso_chart_container {
+    position: relative;
+    height: 260px;
+}
+
+.o_iso_table_card {
+    background: var(--o-view-background-color, #fff);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.o_iso_clickable_row {
+    cursor: pointer;
+}
+
+.o_iso_badge_minor { background-color: #3B82F6; color: #fff; }
+.o_iso_badge_major { background-color: #F59E0B; color: #fff; }
+.o_iso_badge_critical { background-color: #EF4444; color: #fff; }
+
+.o_iso_readiness_row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+.o_iso_readiness_label { flex: 0 0 45%; }
+.o_iso_readiness_bar { flex: 1 1 auto; height: 12px; }
+.o_iso_readiness_pct { flex: 0 0 48px; text-align: right; font-weight: 600; }

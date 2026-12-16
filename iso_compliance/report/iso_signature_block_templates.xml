@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Approval and signature history, shared by the ISO record reports. Expects `o`. -->
+    <template id="report_iso_signature_block">
+        <t t-set="trail_entries" t-value="o._iso_trail_entries()"/>
+        <div t-if="trail_entries" class="mt-4" style="page-break-inside: avoid;">
+            <h4>Approval &amp; Signature History</h4>
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Date / Time (UTC)</th>
+                        <th>Action</th>
+                        <th>Meaning</th>
+                        <th>By</th>
+                        <th>E-Signed</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="trail_entries" t-as="entry">
+                        <td><span t-esc="entry.timestamp"/></td>
+                        <td><span t-field="entry.event"/></td>
+                        <td><span t-field="entry.meaning"/></td>
+                        <td><span t-field="entry.user_name"/></td>
+                        <td><t t-if="entry.signed">Yes</t><t t-else="">No</t></td>
+                        <td><span t-field="entry.reason"/></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="small text-muted">
+                Recorded in a tamper-evident audit trail. Latest entry fingerprint:
+                <span t-esc="trail_entries[-1].entry_hash[:16]"/>
+            </p>
+        </div>
+    </template>
+</odoo>

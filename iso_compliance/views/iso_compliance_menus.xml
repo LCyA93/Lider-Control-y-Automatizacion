@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_iso_compliance_root" name="ISO Compliance" sequence="60" web_icon="iso_compliance,static/description/icon_app.png"/>
+
+    <menuitem id="menu_iso_dashboard" name="Dashboard" parent="menu_iso_compliance_root"
+              action="action_iso_dashboard" sequence="1"/>
+
+    <menuitem id="menu_iso_audit_root" name="Audits" parent="menu_iso_compliance_root" sequence="10"/>
+    <menuitem id="menu_iso_audit" name="Audits" parent="menu_iso_audit_root"
+              action="action_iso_audit" sequence="1"/>
+    <menuitem id="menu_iso_audit_template" name="Audit Templates" parent="menu_iso_audit_root"
+              action="action_iso_audit_template" sequence="2" groups="iso_compliance.group_iso_auditor"/>
+    <menuitem id="menu_iso_audit_programme" name="Audit Programmes" parent="menu_iso_audit_root"
+              action="action_iso_audit_programme" sequence="3" groups="iso_compliance.group_iso_auditor"/>
+
+    <menuitem id="menu_iso_risk_root" name="Risk &amp; Objectives" parent="menu_iso_compliance_root" sequence="15"/>
+    <menuitem id="menu_iso_risk" name="Risk &amp; Opportunity Register" parent="menu_iso_risk_root"
+              action="action_iso_risk" sequence="1"/>
+    <menuitem id="menu_iso_objective" name="Quality Objectives" parent="menu_iso_risk_root"
+              action="action_iso_objective" sequence="2"/>
+
+    <menuitem id="menu_iso_quality_issues_root" name="Quality Issues" parent="menu_iso_compliance_root" sequence="20"/>
+    <menuitem id="menu_iso_ncr" name="Non-Conformances" parent="menu_iso_quality_issues_root"
+              action="action_iso_ncr" sequence="1"/>
+    <menuitem id="menu_iso_capa" name="CAPA" parent="menu_iso_quality_issues_root"
+              action="action_iso_capa" sequence="2"/>
+    <menuitem id="menu_iso_complaint" name="Customer Complaints" parent="menu_iso_quality_issues_root"
+              action="action_iso_complaint" sequence="3"/>
+
+    <menuitem id="menu_iso_supplier_root" name="Supplier Quality" parent="menu_iso_compliance_root" sequence="25"/>
+    <menuitem id="menu_iso_supplier_evaluation" name="Supplier Evaluations" parent="menu_iso_supplier_root"
+              action="action_iso_supplier_evaluation" sequence="1"/>
+
+    <menuitem id="menu_iso_management_review" name="Management Review" parent="menu_iso_compliance_root"
+              action="action_iso_management_review" sequence="27" groups="iso_compliance.group_iso_auditor"/>
+
+    <menuitem id="menu_iso_document_root" name="Documents" parent="menu_iso_compliance_root" sequence="30"/>
+    <menuitem id="menu_iso_document" name="Documents" parent="menu_iso_document_root"
+              action="action_iso_document" sequence="1"/>
+    <menuitem id="menu_iso_my_training" name="My Training" parent="menu_iso_document_root"
+              action="action_iso_my_training" sequence="2"/>
+    <menuitem id="menu_iso_training_audience" name="Training Audiences" parent="menu_iso_document_root"
+              action="action_iso_training_audience" sequence="3" groups="iso_compliance.group_iso_auditor"/>
+
+    <menuitem id="menu_iso_equipment" name="Equipment &amp; Calibration" parent="menu_iso_compliance_root"
+              action="action_iso_equipment" sequence="35"/>
+
+    <menuitem id="menu_iso_reporting_root" name="Reporting" parent="menu_iso_compliance_root" sequence="80"
+              groups="iso_compliance.group_iso_auditor"/>
+    <menuitem id="menu_iso_clause_readiness" name="Certification Readiness" parent="menu_iso_reporting_root"
+              action="action_iso_clause_readiness" sequence="1"/>
+    <menuitem id="menu_iso_training_status" name="Training Matrix" parent="menu_iso_reporting_root"
+              action="action_iso_training_status" sequence="2"/>
+    <menuitem id="menu_iso_audit_trail" name="Audit Trail" parent="menu_iso_reporting_root"
+              action="action_iso_audit_trail" sequence="3"/>
+
+    <menuitem id="menu_iso_configuration_root" name="Configuration" parent="menu_iso_compliance_root" sequence="90"
+              groups="iso_compliance.group_iso_manager"/>
+    <menuitem id="menu_iso_standard_clause" name="Standard Clauses" parent="menu_iso_configuration_root"
+              action="action_iso_standard_clause" sequence="1"/>
+    <menuitem id="menu_iso_config_settings" name="Settings" parent="menu_iso_configuration_root"
+              action="action_iso_config_settings" sequence="99" groups="base.group_system"/>
+</odoo>

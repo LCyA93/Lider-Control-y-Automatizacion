@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Dedicated reminder types: the daily checks look for their own type only, so an
+         unrelated To-Do on the same record no longer suppresses a due reminder. -->
+    <record id="mail_activity_type_capa_effectiveness" model="mail.activity.type">
+        <field name="name">Verify CAPA Effectiveness</field>
+        <field name="res_model">iso.capa</field>
+        <field name="icon">fa-check-circle</field>
+        <field name="category">default</field>
+    </record>
+    <record id="mail_activity_type_document_review" model="mail.activity.type">
+        <field name="name">Review Controlled Document</field>
+        <field name="res_model">iso.document</field>
+        <field name="icon">fa-file-text-o</field>
+        <field name="category">default</field>
+    </record>
+    <record id="mail_activity_type_complaint_sla" model="mail.activity.type">
+        <field name="name">Complaint SLA Breached</field>
+        <field name="res_model">iso.complaint</field>
+        <field name="icon">fa-exclamation-triangle</field>
+        <field name="category">default</field>
+    </record>
+    <record id="mail_activity_type_calibration_due" model="mail.activity.type">
+        <field name="name">Calibration Due</field>
+        <field name="res_model">iso.equipment</field>
+        <field name="icon">fa-tachometer</field>
+        <field name="category">default</field>
+    </record>
+    <record id="mail_activity_type_read_acknowledge" model="mail.activity.type">
+        <field name="name">Read &amp; Acknowledge</field>
+        <field name="res_model">iso.document</field>
+        <field name="icon">fa-book</field>
+        <field name="category">default</field>
+    </record>
+</odoo>

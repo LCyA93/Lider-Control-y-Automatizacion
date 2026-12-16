@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="iso_compliance.IsoDashboard">
+        <div class="o_iso_dashboard">
+            <div class="o_iso_dashboard_header">
+                <h2><i class="fa fa-check-circle-o me-2"/>ISO Compliance Dashboard</h2>
+                <div class="o_iso_dashboard_actions">
+                    <select class="form-select o_iso_period_select" t-on-change="onPeriodChange">
+                        <t t-foreach="periodOptions" t-as="opt" t-key="opt.value">
+                            <option t-att-value="opt.value" t-att-selected="opt.value === state.period" t-esc="opt.label"/>
+                        </t>
+                    </select>
+                    <button class="btn btn-secondary" t-on-click="refresh">
+                        <i class="fa fa-refresh me-1"/>Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div t-if="state.loading" class="text-center p-5">
+                <i class="fa fa-spinner fa-spin fa-2x"/>
+            </div>
+
+            <div t-else="" class="o_iso_dashboard_body">
+                <!-- KPI cards -->
+                <div class="o_iso_kpi_row">
+                    <div class="o_iso_kpi_card" t-on-click="() => this.openNcrs([['state','!=','closed']])">
+                        <div class="o_iso_kpi_value" t-esc="state.data.open_ncrs"/>
+                        <div class="o_iso_kpi_label">Open NCRs</div>
+                    </div>
+                    <div class="o_iso_kpi_card o_iso_kpi_danger" t-on-click="() => this.openNcrs([['state','!=','closed'],['severity','=','critical']])">
+                        <div class="o_iso_kpi_value" t-esc="state.data.critical_open"/>
+                        <div class="o_iso_kpi_label">Critical Open NCRs</div>
+                    </div>
+                    <div class="o_iso_kpi_card o_iso_kpi_warning" t-on-click="() => this.openCapas([['state','=','pending_verification']])">
+                        <div class="o_iso_kpi_value" t-esc="state.data.overdue_capas"/>
+                        <div class="o_iso_kpi_label">CAPA Overdue for Verification</div>
+                    </div>
+                    <div class="o_iso_kpi_card" t-on-click="() => this.openAudits([['state','=','in_progress']])">
+                        <div class="o_iso_kpi_value" t-esc="state.data.audits_in_progress"/>
+                        <div class="o_iso_kpi_label">Audits In Progress</div>
+                    </div>
+                    <div class="o_iso_kpi_card" t-on-click="() => this.openDocuments([['state','=','approved']])">
+                        <div class="o_iso_kpi_value" t-esc="state.data.docs_review_due"/>
+                        <div class="o_iso_kpi_label">Documents Due Review</div>
+                    </div>
+                    <div class="o_iso_kpi_card o_iso_kpi_success">
+                        <div class="o_iso_kpi_value"><t t-esc="state.data.compliance_rate"/>%</div>
+                        <div class="o_iso_kpi_label">NCR Closure Rate (selected period)</div>
+                    </div>
+                    <div class="o_iso_kpi_card o_iso_kpi_warning" t-on-click="() => this.openRisks([['state','!=','closed'],['risk_level','in',['high','critical']]])">
+                        <div class="o_iso_kpi_value" t-esc="state.data.open_risks_high"/>
+                        <div class="o_iso_kpi_label">High/Critical Open Risks</div>
+                    </div>
+                    <div class="o_iso_kpi_card" t-on-click="() => this.openObjectives([['state','=','missed']])">
+                        <div class="o_iso_kpi_value" t-esc="state.data.objectives_off_track"/>
+                        <div class="o_iso_kpi_label">Objectives Off Track</div>
+                    </div>
+                    <div class="o_iso_kpi_card o_iso_kpi_danger" t-on-click="() => this.openComplaints([['state','in',['new','acknowledged']]])">
+                        <div class="o_iso_kpi_value" t-esc="state.data.overdue_complaints"/>
+                        <div class="o_iso_kpi_label">Overdue Customer Complaints</div>
+                    </div>
+                    <div class="o_iso_kpi_card o_iso_kpi_warning" t-on-click="() => this.openEquipment([['state','=','active']])">
+                        <div class="o_iso_kpi_value" t-esc="state.data.equipment_overdue"/>
+                        <div class="o_iso_kpi_label">Equipment Overdue Calibration</div>
+                    </div>
+                    <div class="o_iso_kpi_card o_iso_kpi_success" t-if="state.data.training_rate !== null"
+                         t-on-click="() => this.openTraining()">
+                        <div class="o_iso_kpi_value"><t t-esc="state.data.training_rate"/>%</div>
+                        <div class="o_iso_kpi_label">Document Training Completion</div>
+                    </div>
+                    <div class="o_iso_kpi_card o_iso_kpi_warning" t-if="state.data.my_training"
+                         t-on-click="() => this.openMyTraining()">
+                        <div class="o_iso_kpi_value" t-esc="state.data.my_training"/>
+                        <div class="o_iso_kpi_label">Documents I Must Acknowledge</div>
+                    </div>
+                    <div class="o_iso_kpi_card o_iso_kpi_danger" t-on-click="() => this.openNcrs([])">
+                        <div class="o_iso_kpi_value"><t t-esc="state.data.currency_symbol"/><t t-esc="state.data.total_copq.toLocaleString()"/></div>
+                        <div class="o_iso_kpi_label">Cost of Quality (selected period)</div>
+                    </div>
+                </div>
+
+                <!-- Certification readiness -->
+                <div class="o_iso_table_card" t-if="state.data.readiness and state.data.readiness.length">
+                    <h4>Certification Readiness</h4>
+                    <div t-foreach="state.data.readiness" t-as="std" t-key="std.standard"
+                         class="o_iso_readiness_row o_iso_clickable_row" t-on-click="() => this.openReadiness(std.standard)">
+                        <div class="o_iso_readiness_label">
+                            <strong t-esc="std.label"/>
+                            <span class="text-muted ms-2"><t t-esc="std.ready"/> ready, <t t-esc="std.partial"/> partial, <t t-esc="std.gap"/> gaps</span>
+                        </div>
+                        <div class="progress o_iso_readiness_bar">
+                            <div class="progress-bar bg-success" t-attf-style="width: #{std.ready / std.total * 100}%"/>
+                            <div class="progress-bar bg-warning" t-attf-style="width: #{std.partial / std.total * 100}%"/>
+                            <div class="progress-bar bg-danger" t-attf-style="width: #{std.gap / std.total * 100}%"/>
+                        </div>
+                        <div class="o_iso_readiness_pct"><t t-esc="std.pct"/>%</div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="o_iso_chart_row">
+                    <div class="o_iso_chart_card">
+                        <h4>NCR Trend</h4>
+                        <div class="o_iso_chart_container">
+                            <canvas t-ref="trendChart"/>
+                        </div>
+                    </div>
+                    <div class="o_iso_chart_card o_iso_chart_card_small">
+                        <h4>Open NCRs by Severity</h4>
+                        <div class="o_iso_chart_container">
+                            <canvas t-ref="severityChart"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent NCRs -->
+                <div class="o_iso_table_card">
+                    <h4>Recent Non-Conformances</h4>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Description</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.data.recent_ncrs" t-as="ncr" t-key="ncr.id"
+                                t-on-click="() => this.openNcrForm(ncr.id)" class="o_iso_clickable_row">
+                                <td t-esc="ncr.name"/>
+                                <td t-esc="ncr.description"/>
+                                <td><span t-attf-class="badge o_iso_badge_#{ncr.severity}" t-esc="ncr.severity"/></td>
+                                <td t-esc="ncr.state"/>
+                                <td t-esc="ncr.date_detected"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

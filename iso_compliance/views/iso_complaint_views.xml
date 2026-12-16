@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_complaint_list" model="ir.ui.view">
+        <field name="name">iso.complaint.list</field>
+        <field name="model">iso.complaint</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_overdue">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="subject"/>
+                <field name="severity" widget="badge"/>
+                <field name="date_received"/>
+                <field name="response_due_date"/>
+                <field name="is_overdue" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'new'"
+                       decoration-warning="state in ('acknowledged', 'investigating')"
+                       decoration-success="state in ('resolved', 'closed')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_complaint_kanban" model="ir.ui.view">
+        <field name="name">iso.complaint.kanban</field>
+        <field name="model">iso.complaint</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="partner_id"/>
+                <field name="is_overdue"/>
+                <field name="severity"/>
+                <templates>
+                    <t t-name="card">
+                        <div>
+                            <div class="fw-bold"><field name="subject"/></div>
+                            <div class="text-muted"><field name="partner_id"/></div>
+                            <div>
+                                <span class="badge text-bg-danger" t-if="record.is_overdue.raw_value">Overdue</span>
+                                <span t-attf-class="badge text-bg-#{record.severity.raw_value == 'high' and 'danger' or (record.severity.raw_value == 'medium' and 'warning' or 'info')}">
+                                    <field name="severity"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_iso_complaint_search" model="ir.ui.view">
+        <field name="name">iso.complaint.search</field>
+        <field name="model">iso.complaint</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="subject"/>
+                <filter string="Open" name="open" domain="[('state', 'not in', ('resolved', 'closed'))]"/>
+                <filter string="Overdue" name="overdue"
+                        domain="[('state', 'in', ('new', 'acknowledged')), ('date_responded', '=', False), ('response_due_date', '&lt;', datetime.datetime.now())]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Severity" name="group_severity" context="{'group_by': 'severity'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_iso_complaint_form" model="ir.ui.view">
+        <field name="name">iso.complaint.form</field>
+        <field name="model">iso.complaint</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_acknowledge" type="object" string="Acknowledge" class="oe_highlight" invisible="state != 'new'"/>
+                    <button name="action_start_investigation" type="object" string="Start Investigation" class="oe_highlight" invisible="state != 'acknowledged'"/>
+                    <button name="action_escalate_to_ncr" type="object" string="Escalate to NCR" invisible="state not in ('acknowledged', 'investigating') or ncr_id"/>
+                    <button name="action_resolve" type="object" string="Resolve" class="oe_highlight" invisible="state != 'investigating'"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'resolved'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'closed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,acknowledged,investigating,resolved,closed"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Overdue" bg_color="text-bg-danger" invisible="not is_overdue"/>
+                    <div class="oe_title">
+                        <h1><field name="subject" placeholder="Complaint subject"/></h1>
+                        <h3><field name="name" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="channel"/>
+                            <field name="severity"/>
+                            <field name="responsible_id"/>
+                        </group>
+                        <group>
+                            <field name="date_received"/>
+                            <field name="sla_hours"/>
+                            <field name="response_due_date" readonly="1"/>
+                            <field name="date_responded" readonly="1"/>
+                            <field name="ncr_id" readonly="1" invisible="not ncr_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="What did the customer report?"/>
+                        <field name="resolution_notes" invisible="state not in ('resolved', 'closed')"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iso_complaint" model="ir.actions.act_window">
+        <field name="name">Customer Complaints</field>
+        <field name="res_model">iso.complaint</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Log your first customer complaint</p>
+        </field>
+    </record>
+</odoo>

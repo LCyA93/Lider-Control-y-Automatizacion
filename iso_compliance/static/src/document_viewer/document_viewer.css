@@ -1,0 +1,70 @@
+html, body.iso_viewer {
+    height: 100%;
+    margin: 0;
+}
+body.iso_viewer {
+    display: flex;
+    flex-direction: column;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    color: #1f2933;
+    background: #f3f4f6;
+}
+.iso_viewer_bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding: 8px 16px;
+    background: #1a3c6e;
+    color: #fff;
+}
+.iso_viewer_title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.iso_viewer_badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    background: #6b7280;
+}
+.iso_viewer_badge_effective {
+    background: #15803d;
+}
+.iso_viewer_badge_draft {
+    background: #b45309;
+}
+.iso_viewer_notice {
+    font-size: 12px;
+    opacity: 0.9;
+}
+.iso_viewer_download {
+    margin-left: 10px;
+    color: #fff;
+    font-weight: 600;
+}
+.iso_viewer_main {
+    flex: 1;
+    min-height: 0;
+}
+.iso_viewer_frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+.iso_viewer_message {
+    max-width: 640px;
+    margin: 48px auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 6px;
+}
+@media print {
+    body.iso_viewer {
+        display: none !important;
+    }
+}
