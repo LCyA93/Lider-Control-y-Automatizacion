@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="document_viewer_page" name="ISO Controlled Document Viewer">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex, nofollow"/>
+                <title t-esc="'%s - %s' % (document.reference, document.name)"/>
+                <link rel="stylesheet" href="/iso_compliance/static/src/document_viewer/document_viewer.css"/>
+            </head>
+            <body class="iso_viewer">
+                <header class="iso_viewer_bar">
+                    <div class="iso_viewer_title">
+                        <strong t-esc="document.reference"/>
+                        <span t-esc="document.name"/>
+                        <span t-attf-class="iso_viewer_badge iso_viewer_badge_{{ version.state }}">
+                            v<t t-esc="version.version_number"/> · <t t-esc="state_label"/>
+                        </span>
+                    </div>
+                    <div class="iso_viewer_notice">
+                        Controlled copy viewed by <t t-esc="viewer_name"/> on <t t-esc="viewed_at"/>.
+                        Printed or saved copies are uncontrolled.
+                        <a t-if="can_download" class="iso_viewer_download"
+                           t-attf-href="/web/content?model=iso.document.version&amp;id={{ version.id }}&amp;field=attachment&amp;filename_field=attachment_filename&amp;download=true">
+                            Download
+                        </a>
+                    </div>
+                </header>
+                <main class="iso_viewer_main">
+                    <t t-if="is_pdf">
+                        <iframe id="iso_pdf_frame" class="iso_viewer_frame" title="Controlled document"
+                                t-att-src="viewer_url"
+                                t-att-data-watermark="'CONTROLLED COPY - %s - %s' % (viewer_name, viewed_at)"/>
+                    </t>
+                    <div t-else="" class="iso_viewer_message">
+                        <p>
+                            This revision is stored as <strong t-esc="version.attachment_filename or 'a non-PDF file'"/>,
+                            which cannot be displayed in the browser.
+                        </p>
+                        <p t-if="can_download">Use the Download link above to open it.</p>
+                        <p t-else="">Ask your document controller to publish this revision as a PDF.</p>
+                    </div>
+                </main>
+                <script t-if="is_pdf" src="/iso_compliance/static/src/document_viewer/document_viewer.js"/>
+            </body>
+        </html>
+    </template>
+</odoo>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_audit_trail_list" model="ir.ui.view">
+        <field name="name">iso.audit.trail.list</field>
+        <field name="model">iso.audit.trail</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"
+                  decoration-danger="event == 'signature_failed'" decoration-muted="event == 'revise'">
+                <header>
+                    <button name="action_verify_integrity" type="object" string="Verify Integrity"
+                            class="btn-primary" display="always"/>
+                </header>
+                <field name="timestamp"/>
+                <field name="res_name"/>
+                <field name="res_model" optional="hide"/>
+                <field name="event" widget="badge"
+                       decoration-success="event in ('approve', 'verify_effective', 'complete', 'close')"
+                       decoration-warning="event in ('reopen', 'verify_ineffective', 'obsolete')"
+                       decoration-danger="event == 'signature_failed'"/>
+                <field name="meaning" optional="show"/>
+                <field name="user_name"/>
+                <field name="signed" widget="boolean"/>
+                <field name="reason" optional="show"/>
+                <field name="entry_hash" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <button name="action_open_record" type="object" icon="fa-external-link" title="Open Record"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_trail_form" model="ir.ui.view">
+        <field name="name">iso.audit.trail.form</field>
+        <field name="model">iso.audit.trail</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_open_record" type="object" string="Open Record"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="res_name"/></h1>
+                        <h3><field name="event"/></h3>
+                    </div>
+                    <group>
+                        <group string="Signature">
+                            <field name="user_name"/>
+                            <field name="user_login"/>
+                            <field name="timestamp"/>
+                            <field name="meaning"/>
+                            <field name="signed"/>
+                            <field name="reason"/>
+                        </group>
+                        <group string="Integrity">
+                            <field name="res_model"/>
+                            <field name="res_id"/>
+                            <field name="content_hash"/>
+                            <field name="previous_hash"/>
+                            <field name="entry_hash"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_trail_search" model="ir.ui.view">
+        <field name="name">iso.audit.trail.search</field>
+        <field name="model">iso.audit.trail</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="res_name"/>
+                <field name="user_id"/>
+                <field name="reason"/>
+                <filter string="E-Signed" name="signed" domain="[('signed', '=', True)]"/>
+                <filter string="Reopened" name="reopen" domain="[('event', '=', 'reopen')]"/>
+                <filter string="Failed Signatures" name="failed" domain="[('event', '=', 'signature_failed')]"/>
+                <separator/>
+                <filter string="Date" name="filter_timestamp" date="timestamp"/>
+                <group>
+                    <filter string="Event" name="group_event" context="{'group_by': 'event'}"/>
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Model" name="group_model" context="{'group_by': 'res_model'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_iso_audit_trail" model="ir.actions.act_window">
+        <field name="name">Audit Trail</field>
+        <field name="res_model">iso.audit.trail</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No quality events recorded yet</p>
+            <p>Approvals, verifications, closures and reopenings of ISO records are recorded here in a
+               tamper-evident log.</p>
+        </field>
+    </record>
+
+    <record id="view_iso_esign_wizard_form" model="ir.ui.view">
+        <field name="name">iso.esign.wizard.form</field>
+        <field name="model">iso.esign.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Electronic Signature">
+                <div class="alert alert-danger" role="alert" invisible="not error_message">
+                    <field name="error_message" nolabel="1"/>
+                </div>
+                <div class="alert alert-info" role="alert">
+                    By entering your password you electronically sign this action. Your signature is
+                    recorded with the date, time and meaning below and is linked to the record.
+                </div>
+                <group>
+                    <field name="record_names" string="Signing"/>
+                    <field name="event" string="Action"/>
+                    <field name="meaning"/>
+                    <field name="signer_name" string="Signer"/>
+                    <field name="signer_login" string="Login"/>
+                    <field name="reason_required" invisible="1"/>
+                    <field name="reason" required="reason_required"
+                           placeholder="Reason for this action (required for reopening and not-effective verdicts)"/>
+                    <field name="password" password="True" autocomplete="current-password"
+                           placeholder="Your password"/>
+                </group>
+                <footer>
+                    <button name="action_sign" type="object" string="Sign" class="btn-primary"
+                            context="{'password': password}" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

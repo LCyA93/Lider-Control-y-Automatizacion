@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_ncr_list" model="ir.ui.view">
+        <field name="name">iso.ncr.list</field>
+        <field name="model">iso.ncr</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="severity == 'critical'" decoration-warning="severity == 'major'">
+                <field name="name"/>
+                <field name="source"/>
+                <field name="severity" widget="badge"
+                       decoration-danger="severity == 'critical'"
+                       decoration-warning="severity == 'major'"
+                       decoration-info="severity == 'minor'"/>
+                <field name="date_detected"/>
+                <field name="responsible_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'open'"
+                       decoration-warning="state in ('investigating','action_planned','verifying')"
+                       decoration-success="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_ncr_kanban" model="ir.ui.view">
+        <field name="name">iso.ncr.kanban</field>
+        <field name="model">iso.ncr</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false">
+                <field name="name"/>
+                <field name="severity"/>
+                <field name="responsible_id"/>
+                <field name="date_detected"/>
+                <field name="description"/>
+                <templates>
+                    <t t-name="card">
+                        <div>
+                            <div class="fw-bold"><field name="name"/></div>
+                            <div class="text-muted text-truncate"><field name="description"/></div>
+                            <div>
+                                <span t-attf-class="badge text-bg-#{record.severity.raw_value == 'critical' and 'danger' or (record.severity.raw_value == 'major' and 'warning' or 'info')}">
+                                    <field name="severity"/>
+                                </span>
+                            </div>
+                            <div>
+                                <field name="responsible_id" widget="many2one_avatar_user"/>
+                                <span class="float-end"><field name="date_detected"/></span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_iso_ncr_pivot" model="ir.ui.view">
+        <field name="name">iso.ncr.pivot</field>
+        <field name="model">iso.ncr</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="source" type="row"/>
+                <field name="severity" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_iso_ncr_graph" model="ir.ui.view">
+        <field name="name">iso.ncr.graph</field>
+        <field name="model">iso.ncr</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="date_detected" interval="month"/>
+                <field name="severity" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_iso_ncr_search" model="ir.ui.view">
+        <field name="name">iso.ncr.search</field>
+        <field name="model">iso.ncr</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="responsible_id"/>
+                <field name="description"/>
+                <filter string="Open" name="open" domain="[('state', '!=', 'closed')]"/>
+                <filter string="Critical" name="critical" domain="[('severity', '=', 'critical')]"/>
+                <filter string="My NCRs" name="my_ncr" domain="[('responsible_id', '=', uid)]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Severity" name="group_severity" context="{'group_by': 'severity'}"/>
+                    <filter string="Source" name="group_source" context="{'group_by': 'source'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_iso_ncr_form" model="ir.ui.view">
+        <field name="name">iso.ncr.form</field>
+        <field name="model">iso.ncr</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start_investigation" type="object" string="Start Investigation" class="oe_highlight" invisible="state != 'open'"/>
+                    <button name="action_create_capa" type="object" string="Create CAPA" invisible="state not in ('investigating','action_planned')"/>
+                    <button name="action_mark_action_planned" type="object" string="Mark Action Planned" class="oe_highlight" invisible="state != 'investigating'"/>
+                    <button name="action_start_verification" type="object" string="Start Verification" class="oe_highlight" invisible="state != 'action_planned'"/>
+                    <button name="action_close" type="object" string="Close" class="oe_highlight" invisible="state != 'verifying'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'closed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,investigating,action_planned,verifying,closed"/>
+                </header>
+                <sheet>
+                    <field name="iso_is_locked" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_audit_trail" type="object" class="oe_stat_button" icon="fa-shield"
+                                invisible="not iso_trail_count">
+                            <field name="iso_trail_count" widget="statinfo" string="Audit Trail"/>
+                        </button>
+                        <button name="action_view_capas" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="capa_count" widget="statinfo" string="CAPA"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="source" readonly="iso_is_locked"/>
+                            <field name="audit_id" readonly="1" invisible="not audit_id"/>
+                            <field name="clause_id" readonly="iso_is_locked"/>
+                            <field name="severity" readonly="iso_is_locked"/>
+                            <field name="partner_id" readonly="iso_is_locked"/>
+                            <field name="related_record" readonly="iso_is_locked"/>
+                        </group>
+                        <group>
+                            <field name="detected_by" readonly="iso_is_locked"/>
+                            <field name="date_detected" readonly="iso_is_locked"/>
+                            <field name="responsible_id"/>
+                            <field name="deadline_date"/>
+                            <field name="department" readonly="iso_is_locked"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" readonly="iso_is_locked"/>
+                        <field name="containment_action" readonly="iso_is_locked"/>
+                    </group>
+                    <group string="Cost of Quality">
+                        <field name="cost_category" readonly="iso_is_locked"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="cost_estimate" readonly="iso_is_locked"/>
+                    </group>
+                    <notebook>
+                        <page string="5 Whys Root Cause Analysis">
+                            <group>
+                                <field name="five_why_1" readonly="iso_is_locked"/>
+                                <field name="five_why_2" readonly="iso_is_locked"/>
+                                <field name="five_why_3" readonly="iso_is_locked"/>
+                                <field name="five_why_4" readonly="iso_is_locked"/>
+                                <field name="five_why_5" readonly="iso_is_locked"/>
+                                <field name="root_cause" readonly="iso_is_locked"/>
+                            </group>
+                        </page>
+                        <page string="Evidence">
+                            <field name="attachment_ids" widget="many2many_binary" string="Evidence Files"/>
+                        </page>
+                        <page string="CAPA">
+                            <field name="capa_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="capa_type"/>
+                                    <field name="responsible_id"/>
+                                    <field name="effectiveness_check_date"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iso_ncr" model="ir.actions.act_window">
+        <field name="name">Non-Conformances</field>
+        <field name="res_model">iso.ncr</field>
+        <field name="view_mode">list,kanban,pivot,graph,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Log your first non-conformance report</p>
+        </field>
+    </record>
+</odoo>

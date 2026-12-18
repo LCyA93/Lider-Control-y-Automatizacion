@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="project_quality_actions" model="project.project">
+        <field name="name">Quality Actions (CAPA)</field>
+    </record>
+
+    <record id="audit_template_iso9001_general" model="iso.audit.template">
+        <field name="name">ISO 9001:2015 - General Internal Audit Checklist</field>
+        <field name="standard">iso9001</field>
+        <field name="description">Baseline checklist covering the core clauses of ISO 9001:2015 for a general internal audit.</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'sequence': 10, 'clause_id': ref('clause_5_2'), 'question': 'Is the quality policy documented, communicated and understood at relevant levels?'}),
+            (0, 0, {'sequence': 20, 'clause_id': ref('clause_6_1'), 'question': 'Has the organization identified risks and opportunities and defined actions to address them?'}),
+            (0, 0, {'sequence': 30, 'clause_id': ref('clause_6_2'), 'question': 'Are quality objectives established, measurable and monitored?'}),
+            (0, 0, {'sequence': 40, 'clause_id': ref('clause_7_2'), 'question': 'Is personnel competence for quality-affecting roles evidenced (training records, qualifications)?'}),
+            (0, 0, {'sequence': 50, 'clause_id': ref('clause_7_5'), 'question': 'Is documented information controlled (approval, version, distribution, retention)?'}),
+            (0, 0, {'sequence': 60, 'clause_id': ref('clause_8_1'), 'question': 'Are operational processes planned and controlled per documented criteria?'}),
+            (0, 0, {'sequence': 70, 'clause_id': ref('clause_8_5'), 'question': 'Is production/service provision carried out under controlled conditions?'}),
+            (0, 0, {'sequence': 80, 'clause_id': ref('clause_8_7'), 'question': 'Are nonconforming outputs identified, controlled and prevented from unintended use?'}),
+            (0, 0, {'sequence': 90, 'clause_id': ref('clause_9_1'), 'question': 'Is process performance monitored, measured, analyzed and evaluated?'}),
+            (0, 0, {'sequence': 100, 'clause_id': ref('clause_10_2'), 'question': 'Are nonconformities addressed with root cause analysis and corrective action?'}),
+        ]"/>
+    </record>
+
+    <record id="audit_template_iso14001_general" model="iso.audit.template">
+        <field name="name">ISO 14001:2015 - General Internal Audit Checklist</field>
+        <field name="standard">iso14001</field>
+        <field name="description">Baseline checklist covering the core clauses of ISO 14001:2015 for a general internal audit.</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'sequence': 10, 'clause_id': ref('clause_14001_5_2'), 'question': 'Is the environmental policy documented, communicated and appropriate to the organization?'}),
+            (0, 0, {'sequence': 20, 'clause_id': ref('clause_14001_6_1_2'), 'question': 'Have significant environmental aspects and impacts been identified and evaluated?'}),
+            (0, 0, {'sequence': 30, 'clause_id': ref('clause_14001_6_1_3'), 'question': 'Are compliance obligations (legal/regulatory) identified and tracked?'}),
+            (0, 0, {'sequence': 40, 'clause_id': ref('clause_14001_6_2'), 'question': 'Are environmental objectives established, measurable and monitored?'}),
+            (0, 0, {'sequence': 50, 'clause_id': ref('clause_14001_7_5'), 'question': 'Is documented information controlled (approval, version, distribution, retention)?'}),
+            (0, 0, {'sequence': 60, 'clause_id': ref('clause_14001_8_1'), 'question': 'Are operational controls in place for activities with significant environmental aspects?'}),
+            (0, 0, {'sequence': 70, 'clause_id': ref('clause_14001_8_2'), 'question': 'Are emergency preparedness and response procedures defined and tested?'}),
+            (0, 0, {'sequence': 80, 'clause_id': ref('clause_14001_9_1'), 'question': 'Is environmental performance monitored, measured, analyzed and evaluated?'}),
+            (0, 0, {'sequence': 90, 'clause_id': ref('clause_14001_10_2'), 'question': 'Are environmental nonconformities addressed with root cause analysis and corrective action?'}),
+        ]"/>
+    </record>
+
+    <record id="audit_template_iso45001_general" model="iso.audit.template">
+        <field name="name">ISO 45001:2018 - General Internal Audit Checklist</field>
+        <field name="standard">iso45001</field>
+        <field name="description">Baseline checklist covering the core clauses of ISO 45001:2018 for a general internal audit.</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'sequence': 10, 'clause_id': ref('clause_45001_5_2'), 'question': 'Is the OH&amp;S policy documented, communicated and appropriate to the organization?'}),
+            (0, 0, {'sequence': 20, 'clause_id': ref('clause_45001_5_4'), 'question': 'Are workers consulted and participating in OH&amp;S planning and decision-making?'}),
+            (0, 0, {'sequence': 30, 'clause_id': ref('clause_45001_6_1_2'), 'question': 'Have workplace hazards been identified and OH&amp;S risks assessed?'}),
+            (0, 0, {'sequence': 40, 'clause_id': ref('clause_45001_6_2'), 'question': 'Are OH&amp;S objectives established, measurable and monitored?'}),
+            (0, 0, {'sequence': 50, 'clause_id': ref('clause_45001_7_5'), 'question': 'Is documented information controlled (approval, version, distribution, retention)?'}),
+            (0, 0, {'sequence': 60, 'clause_id': ref('clause_45001_8_1_2'), 'question': 'Is the hierarchy of controls applied to eliminate hazards and reduce OH&amp;S risks?'}),
+            (0, 0, {'sequence': 70, 'clause_id': ref('clause_45001_8_2'), 'question': 'Are emergency preparedness and response procedures defined and tested?'}),
+            (0, 0, {'sequence': 80, 'clause_id': ref('clause_45001_9_1'), 'question': 'Is OH&amp;S performance monitored, measured, analyzed and evaluated?'}),
+            (0, 0, {'sequence': 90, 'clause_id': ref('clause_45001_10_2'), 'question': 'Are incidents and nonconformities addressed with root cause analysis and corrective action?'}),
+        ]"/>
+    </record>
+</odoo>

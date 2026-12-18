@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_iso_compliance" model="ir.module.category">
+        <field name="name">ISO Compliance</field>
+        <field name="description">Manage ISO 9001 audits, NCR/CAPA and document control</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="res_groups_privilege_iso_compliance" model="res.groups.privilege">
+        <field name="name">ISO Compliance</field>
+        <field name="category_id" ref="module_category_iso_compliance"/>
+    </record>
+
+    <record id="group_iso_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id" ref="res_groups_privilege_iso_compliance"/>
+        <field name="comment">Can view assigned audits, raise NCRs and acknowledge documents.</field>
+    </record>
+
+    <record id="group_iso_auditor" model="res.groups">
+        <field name="name">Auditor</field>
+        <field name="privilege_id" ref="res_groups_privilege_iso_compliance"/>
+        <!-- CAPA actions, risk treatments and management review follow-ups are Project tasks -->
+        <field name="implied_ids" eval="[(4, ref('group_iso_user')), (4, ref('project.group_project_user'))]"/>
+        <field name="comment">Can plan and run audits, manage NCR and CAPA, and create their action tasks in Project.</field>
+    </record>
+
+    <record id="res_groups_privilege_iso_document_files" model="res.groups.privilege">
+        <field name="name">ISO Controlled Document Files</field>
+        <field name="category_id" ref="module_category_iso_compliance"/>
+    </record>
+
+    <record id="group_iso_document_file" model="res.groups">
+        <field name="name">Download Controlled Document Files</field>
+        <field name="privilege_id" ref="res_groups_privilege_iso_document_files"/>
+        <field name="comment">Can download, upload and replace the files of controlled documents, including superseded revisions. When "View-only controlled documents" is enabled in Settings, users without this right can only read documents in the in-browser viewer.</field>
+    </record>
+
+    <record id="group_iso_manager" model="res.groups">
+        <field name="name">Quality Manager</field>
+        <field name="privilege_id" ref="res_groups_privilege_iso_compliance"/>
+        <field name="implied_ids" eval="[(4, ref('group_iso_auditor')), (4, ref('group_iso_document_file'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+        <field name="comment">Full access: approve documents, configure templates and standards, manage settings.</field>
+    </record>
+
+    <record id="iso_audit_programme_company_rule" model="ir.rule">
+        <field name="name">ISO Audit Programme: multi-company</field>
+        <field name="model_id" ref="model_iso_audit_programme"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_audit_company_rule" model="ir.rule">
+        <field name="name">ISO Audit: multi-company</field>
+        <field name="model_id" ref="model_iso_audit"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_ncr_company_rule" model="ir.rule">
+        <field name="name">ISO NCR: multi-company</field>
+        <field name="model_id" ref="model_iso_ncr"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_capa_company_rule" model="ir.rule">
+        <field name="name">ISO CAPA: multi-company</field>
+        <field name="model_id" ref="model_iso_capa"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_risk_company_rule" model="ir.rule">
+        <field name="name">ISO Risk: multi-company</field>
+        <field name="model_id" ref="model_iso_risk"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_objective_company_rule" model="ir.rule">
+        <field name="name">ISO Objective: multi-company</field>
+        <field name="model_id" ref="model_iso_objective"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_supplier_evaluation_company_rule" model="ir.rule">
+        <field name="name">ISO Supplier Evaluation: multi-company</field>
+        <field name="model_id" ref="model_iso_supplier_evaluation"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_complaint_company_rule" model="ir.rule">
+        <field name="name">ISO Complaint: multi-company</field>
+        <field name="model_id" ref="model_iso_complaint"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_management_review_company_rule" model="ir.rule">
+        <field name="name">ISO Management Review: multi-company</field>
+        <field name="model_id" ref="model_iso_management_review"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_equipment_company_rule" model="ir.rule">
+        <field name="name">ISO Equipment: multi-company</field>
+        <field name="model_id" ref="model_iso_equipment"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_document_company_rule" model="ir.rule">
+        <field name="name">ISO Document: multi-company</field>
+        <field name="model_id" ref="model_iso_document"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_audit_trail_company_rule" model="ir.rule">
+        <field name="name">ISO Audit Trail: multi-company</field>
+        <field name="model_id" ref="model_iso_audit_trail"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_training_audience_company_rule" model="ir.rule">
+        <field name="name">ISO Training Audience: multi-company</field>
+        <field name="model_id" ref="model_iso_training_audience"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_training_status_company_rule" model="ir.rule">
+        <field name="name">ISO Training Matrix: multi-company</field>
+        <field name="model_id" ref="model_iso_training_status"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="iso_complaint_portal_rule" model="ir.rule">
+        <field name="name">ISO Complaint: portal users see only their own</field>
+        <field name="model_id" ref="model_iso_complaint"/>
+        <field name="domain_force">[('partner_id', 'child_of', [user.commercial_partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+</odoo>

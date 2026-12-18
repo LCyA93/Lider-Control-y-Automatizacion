@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_audit_programme_list" model="ir.ui.view">
+        <field name="name">iso.audit.programme.list</field>
+        <field name="model">iso.audit.programme</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="year"/>
+                <field name="responsible_id"/>
+                <field name="audit_count"/>
+                <field name="completion_rate"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'active'"
+                       decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_programme_form" model="ir.ui.view">
+        <field name="name">iso.audit.programme.form</field>
+        <field name="model">iso.audit.programme</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="oe_highlight" invisible="state != 'draft'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'active'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state != 'closed'" groups="iso_compliance.group_iso_auditor"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_audits" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="audit_count" widget="statinfo" string="Audits"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. 2026 Internal Audit Programme"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="year"/>
+                            <field name="responsible_id"/>
+                        </group>
+                        <group>
+                            <field name="completed_count" readonly="1"/>
+                            <field name="completion_rate" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Objectives and scope of this year's audit programme..."/>
+                    <notebook>
+                        <page string="Planned Audits">
+                            <field name="audit_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="audit_type"/>
+                                    <field name="auditor_id"/>
+                                    <field name="date_scheduled"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iso_audit_programme" model="ir.actions.act_window">
+        <field name="name">Audit Programmes</field>
+        <field name="res_model">iso.audit.programme</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Plan your first annual audit programme</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Training audiences -->
+    <record id="view_iso_training_audience_list" model="ir.ui.view">
+        <field name="name">iso.training.audience.list</field>
+        <field name="model">iso.training.audience</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="member_count"/>
+                <field name="document_ids" widget="many2many_tags"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_training_audience_form" model="ir.ui.view">
+        <field name="name">iso.training.audience.form</field>
+        <field name="model">iso.training.audience</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Warehouse Operators"/></h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Who belongs to this audience and why..."/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Members" name="members">
+                            <field name="user_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="login"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Required Documents" name="documents">
+                            <field name="document_ids">
+                                <list>
+                                    <field name="reference"/>
+                                    <field name="name"/>
+                                    <field name="effective_version_number"/>
+                                    <field name="training_rate" widget="progressbar"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iso_training_audience" model="ir.actions.act_window">
+        <field name="name">Training Audiences</field>
+        <field name="res_model">iso.training.audience</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first training audience</p>
+            <p>An audience is a group of people who must read the same controlled documents, for
+               example "Warehouse Operators" or "Line Supervisors".</p>
+        </field>
+    </record>
+
+    <!-- Training matrix -->
+    <record id="view_iso_training_status_list" model="ir.ui.view">
+        <field name="name">iso.training.status.list</field>
+        <field name="model">iso.training.status</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-warning="state == 'pending'">
+                <field name="document_id"/>
+                <field name="category" optional="hide"/>
+                <field name="version_id"/>
+                <field name="user_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'pending'"/>
+                <field name="ack_date"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_training_status_pivot" model="ir.ui.view">
+        <field name="name">iso.training.status.pivot</field>
+        <field name="model">iso.training.status</field>
+        <field name="arch" type="xml">
+            <pivot string="Training Matrix" disable_linking="0">
+                <field name="user_id" type="row"/>
+                <field name="document_id" type="col"/>
+                <field name="pending_count" type="measure"/>
+                <field name="done_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_iso_training_status_search" model="ir.ui.view">
+        <field name="name">iso.training.status.search</field>
+        <field name="model">iso.training.status</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="document_id"/>
+                <field name="user_id"/>
+                <filter string="Pending" name="pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Acknowledged" name="done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Document" name="group_document" context="{'group_by': 'document_id'}"/>
+                    <filter string="Reader" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Category" name="group_category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_iso_training_status" model="ir.actions.act_window">
+        <field name="name">Training Matrix</field>
+        <field name="res_model">iso.training.status</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No training requirements yet</p>
+            <p>Add training audiences or required readers on your controlled documents to see who
+               has read and acknowledged the version in force.</p>
+        </field>
+    </record>
+
+    <!-- My training: documents the current user still has to acknowledge -->
+    <record id="action_iso_my_training" model="ir.actions.act_window">
+        <field name="name">My Training</field>
+        <field name="res_model">iso.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_training_pending_for_me', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">You are up to date</p>
+            <p>Controlled documents you are required to read and acknowledge appear here.</p>
+        </field>
+    </record>
+</odoo>

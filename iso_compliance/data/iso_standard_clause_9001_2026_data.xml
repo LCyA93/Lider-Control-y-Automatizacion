@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- ISO 9001:2026 - Quality Management (published September 2026). Lives side by side
+         with ISO 9001:2015 during the transition (2015 certificates valid until 30 September 2029). -->
+    <record id="clause_9001_2026_4_1" model="iso.standard.clause">
+        <field name="code">4.1</field>
+        <field name="title">Understanding the organization and its context</field>
+        <field name="standard">iso9001_2026</field>
+        <field name="description">2026 edition: the climate change consideration added by the 2024 amendment is part of the requirement.</field>
+    </record>
+    <record id="clause_9001_2026_4_2" model="iso.standard.clause">
+        <field name="code">4.2</field>
+        <field name="title">Understanding the needs and expectations of interested parties</field>
+        <field name="standard">iso9001_2026</field>
+        <field name="description">2026 edition: the climate change consideration added by the 2024 amendment is part of the requirement.</field>
+    </record>
+    <record id="clause_9001_2026_4_3" model="iso.standard.clause">
+        <field name="code">4.3</field>
+        <field name="title">Determining the scope of the quality management system</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_4_4" model="iso.standard.clause">
+        <field name="code">4.4</field>
+        <field name="title">Quality management system and its processes</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_5_1" model="iso.standard.clause">
+        <field name="code">5.1</field>
+        <field name="title">Leadership and commitment</field>
+        <field name="standard">iso9001_2026</field>
+        <field name="description">2026 edition: top management promotes a quality culture and ethical behaviour (5.1.1).</field>
+    </record>
+    <record id="clause_9001_2026_5_2" model="iso.standard.clause">
+        <field name="code">5.2</field>
+        <field name="title">Quality policy</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_5_3" model="iso.standard.clause">
+        <field name="code">5.3</field>
+        <field name="title">Roles, responsibilities and authorities</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_6_1" model="iso.standard.clause">
+        <field name="code">6.1</field>
+        <field name="title">Actions to address risks and opportunities</field>
+        <field name="standard">iso9001_2026</field>
+        <field name="description">2026 edition: split into subclauses 6.1.1 to 6.1.3, separating the determination of risks from that of opportunities.</field>
+    </record>
+    <record id="clause_9001_2026_6_2" model="iso.standard.clause">
+        <field name="code">6.2</field>
+        <field name="title">Quality objectives and planning to achieve them</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_6_3" model="iso.standard.clause">
+        <field name="code">6.3</field>
+        <field name="title">Planning of changes</field>
+        <field name="standard">iso9001_2026</field>
+        <field name="description">2026 edition: strengthened requirements for managing changes to the quality management system.</field>
+    </record>
+    <record id="clause_9001_2026_7_1" model="iso.standard.clause">
+        <field name="code">7.1</field>
+        <field name="title">Resources</field>
+        <field name="standard">iso9001_2026</field>
+        <field name="description">2026 edition: the environment for the operation of processes (7.1.4) refers to quality culture and ethical behaviour.</field>
+    </record>
+    <record id="clause_9001_2026_7_2" model="iso.standard.clause">
+        <field name="code">7.2</field>
+        <field name="title">Competence</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_7_3" model="iso.standard.clause">
+        <field name="code">7.3</field>
+        <field name="title">Awareness</field>
+        <field name="standard">iso9001_2026</field>
+        <field name="description">2026 edition: awareness includes quality culture and ethical behaviour.</field>
+    </record>
+    <record id="clause_9001_2026_7_4" model="iso.standard.clause">
+        <field name="code">7.4</field>
+        <field name="title">Communication</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_7_5" model="iso.standard.clause">
+        <field name="code">7.5</field>
+        <field name="title">Documented information</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_8_1" model="iso.standard.clause">
+        <field name="code">8.1</field>
+        <field name="title">Operational planning and control</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_8_2" model="iso.standard.clause">
+        <field name="code">8.2</field>
+        <field name="title">Requirements for products and services</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_8_3" model="iso.standard.clause">
+        <field name="code">8.3</field>
+        <field name="title">Design and development of products and services</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_8_4" model="iso.standard.clause">
+        <field name="code">8.4</field>
+        <field name="title">Control of externally provided processes, products and services</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_8_5" model="iso.standard.clause">
+        <field name="code">8.5</field>
+        <field name="title">Production and service provision</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_8_6" model="iso.standard.clause">
+        <field name="code">8.6</field>
+        <field name="title">Release of products and services</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_8_7" model="iso.standard.clause">
+        <field name="code">8.7</field>
+        <field name="title">Control of nonconforming outputs</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_9_1" model="iso.standard.clause">
+        <field name="code">9.1</field>
+        <field name="title">Monitoring, measurement, analysis and evaluation</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_9_2" model="iso.standard.clause">
+        <field name="code">9.2</field>
+        <field name="title">Internal audit</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_9_3" model="iso.standard.clause">
+        <field name="code">9.3</field>
+        <field name="title">Management review</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+    <record id="clause_9001_2026_10_1" model="iso.standard.clause">
+        <field name="code">10.1</field>
+        <field name="title">Continual improvement</field>
+        <field name="standard">iso9001_2026</field>
+        <field name="description">2026 edition: consolidates the 2015 clauses 10.1 (General) and 10.3 (Continual improvement).</field>
+    </record>
+    <record id="clause_9001_2026_10_2" model="iso.standard.clause">
+        <field name="code">10.2</field>
+        <field name="title">Nonconformity and corrective action</field>
+        <field name="standard">iso9001_2026</field>
+    </record>
+
+    <record id="audit_template_iso9001_2026_general" model="iso.audit.template">
+        <field name="name">ISO 9001:2026 - General Internal Audit Checklist</field>
+        <field name="standard">iso9001_2026</field>
+        <field name="description">Baseline checklist covering the core clauses of ISO 9001:2026 for a general internal audit, including the requirements strengthened in the 2026 edition (quality culture and ethics, risks and opportunities, planning of changes, climate change).</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'sequence': 10, 'clause_id': ref('clause_9001_2026_4_1'), 'question': 'Have internal and external issues, including climate change, been determined and reviewed for relevance to the quality management system?'}),
+            (0, 0, {'sequence': 20, 'clause_id': ref('clause_9001_2026_4_2'), 'question': 'Are the relevant requirements of interested parties, including any related to climate change, determined and monitored?'}),
+            (0, 0, {'sequence': 30, 'clause_id': ref('clause_9001_2026_5_1'), 'question': 'Does top management demonstrate leadership, including promoting a quality culture and ethical behaviour?'}),
+            (0, 0, {'sequence': 40, 'clause_id': ref('clause_9001_2026_5_2'), 'question': 'Is the quality policy documented, communicated and understood at relevant levels?'}),
+            (0, 0, {'sequence': 50, 'clause_id': ref('clause_9001_2026_6_1'), 'question': 'Are risks and opportunities determined separately, with planned actions and evaluation of their effectiveness?'}),
+            (0, 0, {'sequence': 60, 'clause_id': ref('clause_9001_2026_6_2'), 'question': 'Are quality objectives established, measurable and monitored?'}),
+            (0, 0, {'sequence': 70, 'clause_id': ref('clause_9001_2026_6_3'), 'question': 'Are changes to the quality management system planned and controlled (purpose, consequences, resources, responsibilities, communication)?'}),
+            (0, 0, {'sequence': 80, 'clause_id': ref('clause_9001_2026_7_2'), 'question': 'Is personnel competence for quality-affecting roles evidenced (training records, qualifications)?'}),
+            (0, 0, {'sequence': 90, 'clause_id': ref('clause_9001_2026_7_3'), 'question': 'Are people aware of the quality policy, objectives, their contribution, the quality culture and expected ethical behaviour?'}),
+            (0, 0, {'sequence': 100, 'clause_id': ref('clause_9001_2026_7_5'), 'question': 'Is documented information controlled (approval, version, distribution, retention)?'}),
+            (0, 0, {'sequence': 110, 'clause_id': ref('clause_9001_2026_8_1'), 'question': 'Are operational processes planned and controlled per documented criteria?'}),
+            (0, 0, {'sequence': 120, 'clause_id': ref('clause_9001_2026_8_4'), 'question': 'Are externally provided processes, products and services controlled and suppliers evaluated?'}),
+            (0, 0, {'sequence': 130, 'clause_id': ref('clause_9001_2026_8_5'), 'question': 'Is production/service provision carried out under controlled conditions?'}),
+            (0, 0, {'sequence': 140, 'clause_id': ref('clause_9001_2026_8_7'), 'question': 'Are nonconforming outputs identified, controlled and prevented from unintended use?'}),
+            (0, 0, {'sequence': 150, 'clause_id': ref('clause_9001_2026_9_1'), 'question': 'Is performance monitored, measured, analyzed and evaluated, including customer perception?'}),
+            (0, 0, {'sequence': 160, 'clause_id': ref('clause_9001_2026_9_2'), 'question': 'Is the internal audit programme planned and carried out, with defined audit objectives, criteria and scope?'}),
+            (0, 0, {'sequence': 170, 'clause_id': ref('clause_9001_2026_9_3'), 'question': 'Are management reviews held with the required inputs and documented outputs?'}),
+            (0, 0, {'sequence': 180, 'clause_id': ref('clause_9001_2026_10_1'), 'question': 'Are opportunities for continual improvement identified and acted upon?'}),
+            (0, 0, {'sequence': 190, 'clause_id': ref('clause_9001_2026_10_2'), 'question': 'Are nonconformities addressed with root cause analysis and corrective action?'}),
+        ]"/>
+    </record>
+
+    <!-- link each 2026 clause to the 2015 clause it replaces (install only; upgrades use the migration) -->
+    <function model="iso.standard.clause" name="_iso_link_edition_predecessors"/>
+</odoo>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_iso_ncr_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Non-Conformance Report: <span t-field="o.name"/></h2>
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <td><strong>Source:</strong> <span t-field="o.source"/></td>
+                                <td><strong>Severity:</strong> <span t-field="o.severity"/></td>
+                                <td><strong>Status:</strong> <span t-field="o.state"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Detected By:</strong> <span t-field="o.detected_by.name"/></td>
+                                <td><strong>Date Detected:</strong> <span t-field="o.date_detected"/></td>
+                                <td><strong>Clause:</strong> <span t-field="o.clause_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Responsible:</strong> <span t-field="o.responsible_id.name"/></td>
+                                <td><strong>Deadline:</strong> <span t-field="o.deadline_date"/></td>
+                                <td><strong>Department:</strong> <span t-field="o.department"/></td>
+                            </tr>
+                        </table>
+
+                        <h4>Description</h4>
+                        <p t-field="o.description"/>
+
+                        <h4>Immediate Containment Action</h4>
+                        <p t-field="o.containment_action"/>
+
+                        <h4>5 Whys Root Cause Analysis</h4>
+                        <ol>
+                            <li t-if="o.five_why_1"><span t-field="o.five_why_1"/></li>
+                            <li t-if="o.five_why_2"><span t-field="o.five_why_2"/></li>
+                            <li t-if="o.five_why_3"><span t-field="o.five_why_3"/></li>
+                            <li t-if="o.five_why_4"><span t-field="o.five_why_4"/></li>
+                            <li t-if="o.five_why_5"><span t-field="o.five_why_5"/></li>
+                        </ol>
+                        <p><strong>Root Cause: </strong><span t-field="o.root_cause"/></p>
+
+                        <h4>Corrective / Preventive Actions</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Responsible</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.capa_ids" t-as="capa">
+                                    <td><span t-field="capa.name"/></td>
+                                    <td><span t-field="capa.capa_type"/></td>
+                                    <td><span t-field="capa.description"/></td>
+                                    <td><span t-field="capa.responsible_id.name"/></td>
+                                    <td><span t-field="capa.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-call="iso_compliance.report_iso_signature_block"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

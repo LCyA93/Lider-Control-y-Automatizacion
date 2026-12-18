@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_capa_effectiveness_due" model="mail.template">
+        <field name="name">ISO CAPA: Effectiveness Check Due</field>
+        <field name="model_id" ref="model_iso_capa"/>
+        <field name="subject">Effectiveness check due: {{ object.name }}</field>
+        <field name="email_to">{{ object.responsible_id.email }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello,</p>
+                <p>
+                    The effectiveness of CAPA <strong t-out="object.name"/>
+                    (linked to <strong t-out="object.ncr_id.name"/>) is due for verification.
+                </p>
+                <p>Please log in to Odoo and confirm whether the corrective/preventive action was effective.</p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_document_review_due" model="mail.template">
+        <field name="name">ISO Document: Review Due</field>
+        <field name="model_id" ref="model_iso_document"/>
+        <field name="subject">Document review due: {{ object.name }}</field>
+        <field name="email_to">{{ object.responsible_id.email }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello,</p>
+                <p>
+                    Controlled document <strong t-out="object.reference"/> —
+                    <strong t-out="object.name"/> is due for periodic review.
+                </p>
+                <p>Please review the document and confirm it is still fit for purpose.</p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

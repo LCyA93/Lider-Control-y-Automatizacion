@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_iso_readiness" model="ir.actions.report">
+        <field name="name">Certification Readiness Report</field>
+        <field name="model">iso.standard.clause</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">iso_compliance.report_iso_readiness</field>
+        <field name="report_file">iso_compliance.report_iso_readiness</field>
+        <field name="print_report_name">'Certification Readiness'</field>
+        <field name="binding_model_id" ref="model_iso_standard_clause"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_iso_readiness">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Certification Readiness Report</h2>
+                    <p class="text-muted">
+                        Printed <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>.
+                        A clause is Ready when it was audited within the audit window and has no open
+                        major or critical non-conformance.
+                    </p>
+                    <t t-foreach="sorted(set(docs.mapped('standard')))" t-as="standard">
+                        <t t-set="clauses" t-value="docs.filtered(lambda c: c.standard == standard).sorted(lambda c: c.sort_key or '')"/>
+                        <t t-set="applicable" t-value="clauses.filtered('applicable')"/>
+                        <t t-set="ready" t-value="applicable.filtered(lambda c: c.readiness == 'ready')"/>
+                        <h3 class="mt-4">
+                            <span t-esc="dict(clauses._fields['standard']._description_selection(clauses.env))[standard]"/>
+                        </h3>
+                        <p>
+                            <strong><span t-esc="len(ready)"/> of <span t-esc="len(applicable)"/></strong>
+                            applicable clauses ready
+                            (<span t-esc="round(len(ready) / len(applicable) * 100) if applicable else 0"/>%)
+                        </p>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Clause</th>
+                                    <th>Status</th>
+                                    <th>Gaps</th>
+                                    <th class="text-end">Documents</th>
+                                    <th>Last Audited</th>
+                                    <th class="text-end">Open NCRs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="clauses" t-as="clause">
+                                    <td><span t-field="clause.name"/></td>
+                                    <td><span t-field="clause.readiness"/></td>
+                                    <td>
+                                        <span t-if="clause.applicable" t-field="clause.readiness_notes"/>
+                                        <span t-else="" t-field="clause.exclusion_justification"/>
+                                    </td>
+                                    <td class="text-end"><span t-field="clause.doc_count"/></td>
+                                    <td><span t-field="clause.last_audit_date"/></td>
+                                    <td class="text-end"><span t-field="clause.open_ncr_count"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

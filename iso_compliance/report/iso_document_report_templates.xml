@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_iso_document_history">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Document Change History: <span t-field="o.reference"/></h2>
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <td><strong>Title:</strong> <span t-field="o.name"/></td>
+                                <td><strong>Category:</strong> <span t-field="o.category"/></td>
+                                <td><strong>Current Status:</strong> <span t-field="o.state"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Owner:</strong> <span t-field="o.responsible_id.name"/></td>
+                                <td><strong>Reviewer:</strong> <span t-field="o.reviewer_id.name"/></td>
+                                <td><strong>Approver:</strong> <span t-field="o.approver_id.name"/></td>
+                            </tr>
+                        </table>
+
+                        <h4>Version History</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Version</th>
+                                    <th>Date</th>
+                                    <th>Author</th>
+                                    <th>Change Notes</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.version_ids" t-as="version">
+                                    <td><span t-field="version.version_number"/></td>
+                                    <td><span t-field="version.date"/></td>
+                                    <td><span t-field="version.author_id.name"/></td>
+                                    <td><span t-field="version.change_notes"/></td>
+                                    <td><span t-field="version.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Training Acknowledgments (<span t-esc="len(o.ack_ids)"/>)</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Version</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.ack_ids" t-as="ack">
+                                    <td><span t-field="ack.user_id.name"/></td>
+                                    <td><span t-field="ack.version_id.version_number"/></td>
+                                    <td><span t-field="ack.date"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-call="iso_compliance.report_iso_signature_block"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

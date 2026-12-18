@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_supplier_evaluation_list" model="ir.ui.view">
+        <field name="name">iso.supplier.evaluation.list</field>
+        <field name="model">iso.supplier.evaluation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="partner_id"/>
+                <field name="date"/>
+                <field name="evaluator_id"/>
+                <field name="overall_score"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_supplier_evaluation_form" model="ir.ui.view">
+        <field name="name">iso.supplier.evaluation.form</field>
+        <field name="model">iso.supplier.evaluation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_complete" type="object" string="Mark Completed" class="oe_highlight" invisible="state != 'draft'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state != 'done'" groups="iso_compliance.group_iso_auditor"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_audit_trail" type="object" class="oe_stat_button" icon="fa-shield"
+                                invisible="not iso_trail_count">
+                            <field name="iso_trail_count" widget="statinfo" string="Audit Trail"/>
+                        </button>
+                    </div>
+                    <field name="iso_is_locked" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="iso_is_locked"/>
+                            <field name="date" readonly="iso_is_locked"/>
+                            <field name="evaluator_id" readonly="iso_is_locked"/>
+                        </group>
+                        <group>
+                            <field name="quality_score" readonly="iso_is_locked"/>
+                            <field name="delivery_score" readonly="iso_is_locked"/>
+                            <field name="responsiveness_score" readonly="iso_is_locked"/>
+                            <field name="overall_score" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Evaluation notes..." readonly="iso_is_locked"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_iso_supplier_evaluation_search" model="ir.ui.view">
+        <field name="name">iso.supplier.evaluation.search</field>
+        <field name="model">iso.supplier.evaluation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <group>
+                    <filter string="Supplier" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_iso_supplier_evaluation" model="ir.actions.act_window">
+        <field name="name">Supplier Evaluations</field>
+        <field name="res_model">iso.supplier.evaluation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Evaluate your first supplier</p>
+        </field>
+    </record>
+
+    <record id="view_partner_form_iso_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.iso.compliance</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_iso_evaluations" type="object" class="oe_stat_button" icon="fa-star">
+                    <field name="iso_evaluation_count" widget="statinfo" string="Quality Evals"/>
+                </button>
+                <button name="action_view_iso_ncrs" type="object" class="oe_stat_button" icon="fa-exclamation-triangle"
+                        invisible="iso_ncr_count == 0">
+                    <field name="iso_ncr_count" widget="statinfo" string="NCRs"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="iso_qualified_supplier"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

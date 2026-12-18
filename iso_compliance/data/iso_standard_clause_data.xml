@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="clause_4_1" model="iso.standard.clause">
+        <field name="code">4.1</field>
+        <field name="title">Understanding the organization and its context</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_4_2" model="iso.standard.clause">
+        <field name="code">4.2</field>
+        <field name="title">Understanding the needs and expectations of interested parties</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_5_1" model="iso.standard.clause">
+        <field name="code">5.1</field>
+        <field name="title">Leadership and commitment</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_5_2" model="iso.standard.clause">
+        <field name="code">5.2</field>
+        <field name="title">Quality policy</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_6_1" model="iso.standard.clause">
+        <field name="code">6.1</field>
+        <field name="title">Actions to address risks and opportunities</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_6_2" model="iso.standard.clause">
+        <field name="code">6.2</field>
+        <field name="title">Quality objectives and planning to achieve them</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_7_1" model="iso.standard.clause">
+        <field name="code">7.1</field>
+        <field name="title">Resources</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_7_2" model="iso.standard.clause">
+        <field name="code">7.2</field>
+        <field name="title">Competence</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_7_5" model="iso.standard.clause">
+        <field name="code">7.5</field>
+        <field name="title">Documented information</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_8_1" model="iso.standard.clause">
+        <field name="code">8.1</field>
+        <field name="title">Operational planning and control</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_8_5" model="iso.standard.clause">
+        <field name="code">8.5</field>
+        <field name="title">Production and service provision</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_8_7" model="iso.standard.clause">
+        <field name="code">8.7</field>
+        <field name="title">Control of nonconforming outputs</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_9_1" model="iso.standard.clause">
+        <field name="code">9.1</field>
+        <field name="title">Monitoring, measurement, analysis and evaluation</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_9_2" model="iso.standard.clause">
+        <field name="code">9.2</field>
+        <field name="title">Internal audit</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_9_3" model="iso.standard.clause">
+        <field name="code">9.3</field>
+        <field name="title">Management review</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_10_2" model="iso.standard.clause">
+        <field name="code">10.2</field>
+        <field name="title">Nonconformity and corrective action</field>
+        <field name="standard">iso9001</field>
+    </record>
+    <record id="clause_10_3" model="iso.standard.clause">
+        <field name="code">10.3</field>
+        <field name="title">Continual improvement</field>
+        <field name="standard">iso9001</field>
+    </record>
+
+    <!-- ISO 14001:2015 - Environmental Management -->
+    <record id="clause_14001_4_1" model="iso.standard.clause">
+        <field name="code">4.1</field>
+        <field name="title">Understanding the organization and its context</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_4_2" model="iso.standard.clause">
+        <field name="code">4.2</field>
+        <field name="title">Understanding the needs and expectations of interested parties</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_5_1" model="iso.standard.clause">
+        <field name="code">5.1</field>
+        <field name="title">Leadership and commitment</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_5_2" model="iso.standard.clause">
+        <field name="code">5.2</field>
+        <field name="title">Environmental policy</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_6_1_2" model="iso.standard.clause">
+        <field name="code">6.1.2</field>
+        <field name="title">Environmental aspects</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_6_1_3" model="iso.standard.clause">
+        <field name="code">6.1.3</field>
+        <field name="title">Compliance obligations</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_6_2" model="iso.standard.clause">
+        <field name="code">6.2</field>
+        <field name="title">Environmental objectives and planning to achieve them</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_7_1" model="iso.standard.clause">
+        <field name="code">7.1</field>
+        <field name="title">Resources</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_7_2" model="iso.standard.clause">
+        <field name="code">7.2</field>
+        <field name="title">Competence</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_7_4" model="iso.standard.clause">
+        <field name="code">7.4</field>
+        <field name="title">Communication</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_7_5" model="iso.standard.clause">
+        <field name="code">7.5</field>
+        <field name="title">Documented information</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_8_1" model="iso.standard.clause">
+        <field name="code">8.1</field>
+        <field name="title">Operational planning and control</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_8_2" model="iso.standard.clause">
+        <field name="code">8.2</field>
+        <field name="title">Emergency preparedness and response</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_9_1" model="iso.standard.clause">
+        <field name="code">9.1</field>
+        <field name="title">Monitoring, measurement, analysis and evaluation</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_9_2" model="iso.standard.clause">
+        <field name="code">9.2</field>
+        <field name="title">Internal audit</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_9_3" model="iso.standard.clause">
+        <field name="code">9.3</field>
+        <field name="title">Management review</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_10_2" model="iso.standard.clause">
+        <field name="code">10.2</field>
+        <field name="title">Nonconformity and corrective action</field>
+        <field name="standard">iso14001</field>
+    </record>
+    <record id="clause_14001_10_3" model="iso.standard.clause">
+        <field name="code">10.3</field>
+        <field name="title">Continual improvement</field>
+        <field name="standard">iso14001</field>
+    </record>
+
+    <!-- ISO 45001:2018 - Occupational Health & Safety -->
+    <record id="clause_45001_4_1" model="iso.standard.clause">
+        <field name="code">4.1</field>
+        <field name="title">Understanding the organization and its context</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_4_2" model="iso.standard.clause">
+        <field name="code">4.2</field>
+        <field name="title">Understanding the needs and expectations of workers and other interested parties</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_5_1" model="iso.standard.clause">
+        <field name="code">5.1</field>
+        <field name="title">Leadership and commitment</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_5_2" model="iso.standard.clause">
+        <field name="code">5.2</field>
+        <field name="title">OH&amp;S policy</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_5_4" model="iso.standard.clause">
+        <field name="code">5.4</field>
+        <field name="title">Consultation and participation of workers</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_6_1_2" model="iso.standard.clause">
+        <field name="code">6.1.2</field>
+        <field name="title">Hazard identification and assessment of risks and opportunities</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_6_1_3" model="iso.standard.clause">
+        <field name="code">6.1.3</field>
+        <field name="title">Determination of legal requirements and other requirements</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_6_2" model="iso.standard.clause">
+        <field name="code">6.2</field>
+        <field name="title">OH&amp;S objectives and planning to achieve them</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_7_1" model="iso.standard.clause">
+        <field name="code">7.1</field>
+        <field name="title">Resources</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_7_2" model="iso.standard.clause">
+        <field name="code">7.2</field>
+        <field name="title">Competence</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_7_4" model="iso.standard.clause">
+        <field name="code">7.4</field>
+        <field name="title">Communication</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_7_5" model="iso.standard.clause">
+        <field name="code">7.5</field>
+        <field name="title">Documented information</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_8_1_2" model="iso.standard.clause">
+        <field name="code">8.1.2</field>
+        <field name="title">Eliminating hazards and reducing OH&amp;S risks</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_8_1_3" model="iso.standard.clause">
+        <field name="code">8.1.3</field>
+        <field name="title">Management of change</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_8_2" model="iso.standard.clause">
+        <field name="code">8.2</field>
+        <field name="title">Emergency preparedness and response</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_9_1" model="iso.standard.clause">
+        <field name="code">9.1</field>
+        <field name="title">Monitoring, measurement, analysis and performance evaluation</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_9_2" model="iso.standard.clause">
+        <field name="code">9.2</field>
+        <field name="title">Internal audit</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_9_3" model="iso.standard.clause">
+        <field name="code">9.3</field>
+        <field name="title">Management review</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_10_2" model="iso.standard.clause">
+        <field name="code">10.2</field>
+        <field name="title">Incident, nonconformity and corrective action</field>
+        <field name="standard">iso45001</field>
+    </record>
+    <record id="clause_45001_10_3" model="iso.standard.clause">
+        <field name="code">10.3</field>
+        <field name="title">Continual improvement</field>
+        <field name="standard">iso45001</field>
+    </record>
+</odoo>

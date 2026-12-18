@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_audit_list" model="ir.ui.view">
+        <field name="name">iso.audit.list</field>
+        <field name="model">iso.audit</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'" decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="audit_type"/>
+                <field name="standard"/>
+                <field name="auditor_id"/>
+                <field name="date_scheduled"/>
+                <field name="compliance_rate"/>
+                <field name="non_conformity_count"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state in ('scheduled','in_progress')"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_kanban" model="ir.ui.view">
+        <field name="name">iso.audit.kanban</field>
+        <field name="model">iso.audit</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false">
+                <field name="name"/>
+                <field name="audit_type"/>
+                <field name="auditor_id"/>
+                <field name="date_scheduled"/>
+                <field name="compliance_rate"/>
+                <field name="non_conformity_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div>
+                            <div class="fw-bold"><field name="name"/></div>
+                            <div><field name="audit_type"/></div>
+                            <div>
+                                <i class="fa fa-user" title="Auditor"/> <field name="auditor_id"/>
+                            </div>
+                            <div>
+                                <i class="fa fa-calendar" title="Scheduled Date"/> <field name="date_scheduled"/>
+                            </div>
+                            <div t-if="record.non_conformity_count.raw_value" class="text-danger">
+                                <field name="non_conformity_count"/> Non-Conformities
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_calendar" model="ir.ui.view">
+        <field name="name">iso.audit.calendar</field>
+        <field name="model">iso.audit</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_scheduled" string="Audits" color="audit_type" mode="month">
+                <field name="name"/>
+                <field name="auditor_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_pivot" model="ir.ui.view">
+        <field name="name">iso.audit.pivot</field>
+        <field name="model">iso.audit</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="audit_type" type="row"/>
+                <field name="state" type="col"/>
+                <field name="compliance_rate" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_graph" model="ir.ui.view">
+        <field name="name">iso.audit.graph</field>
+        <field name="model">iso.audit</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="date_scheduled" interval="month"/>
+                <field name="compliance_rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_search" model="ir.ui.view">
+        <field name="name">iso.audit.search</field>
+        <field name="model">iso.audit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="auditor_id"/>
+                <field name="template_id"/>
+                <filter string="My Audits" name="my_audits" domain="[('auditor_id', '=', uid)]"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Scheduled" name="scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter string="In Progress" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Audit Type" name="group_type" context="{'group_by': 'audit_type'}"/>
+                    <filter string="Lead Auditor" name="group_auditor" context="{'group_by': 'auditor_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_form" model="ir.ui.view">
+        <field name="name">iso.audit.form</field>
+        <field name="model">iso.audit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="oe_highlight" invisible="state != 'draft'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_start" type="object" string="Start Audit" class="oe_highlight" invisible="state != 'scheduled'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_done" type="object" string="Close Audit" class="oe_highlight" invisible="state != 'in_progress'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done', 'cancelled')" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state not in ('scheduled', 'cancelled')" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'done'"
+                            groups="iso_compliance.group_iso_manager"
+                            confirm="Reopen this completed audit? Its checklist becomes editable again and the reopening is logged."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,in_progress,done"/>
+                </header>
+                <sheet>
+                    <field name="iso_is_locked" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_audit_trail" type="object" class="oe_stat_button" icon="fa-shield"
+                                invisible="not iso_trail_count">
+                            <field name="iso_trail_count" widget="statinfo" string="Audit Trail"/>
+                        </button>
+                        <button name="action_view_ncrs" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="ncr_count" widget="statinfo" string="NCRs"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="audit_type" readonly="iso_is_locked"/>
+                            <field name="standard" readonly="iso_is_locked"/>
+                            <field name="template_id" readonly="iso_is_locked"/>
+                            <field name="programme_id"/>
+                            <field name="auditor_id" readonly="iso_is_locked"/>
+                            <field name="auditee_ids" widget="many2many_tags" readonly="iso_is_locked"/>
+                        </group>
+                        <group>
+                            <field name="date_scheduled" readonly="iso_is_locked"/>
+                            <field name="date_start" readonly="1"/>
+                            <field name="date_end" readonly="1"/>
+                            <field name="compliance_rate" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="scope" placeholder="Describe the scope of this audit..." readonly="iso_is_locked"/>
+                    </group>
+                    <notebook>
+                        <page string="Checklist">
+                            <button name="action_load_template" type="object" string="Load Template Checklist"
+                                    class="btn-secondary mb-2" invisible="state not in ('draft','scheduled')" groups="iso_compliance.group_iso_auditor"/>
+                            <field name="line_ids" readonly="iso_is_locked">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="clause_id"/>
+                                    <field name="question"/>
+                                    <field name="result" widget="badge"
+                                           decoration-success="result == 'compliant'"
+                                           decoration-danger="result == 'non_conformity'"
+                                           decoration-warning="result == 'observation'"/>
+                                    <field name="notes"/>
+                                    <field name="attachment_ids" column_invisible="1"/>
+                                    <field name="ncr_id" column_invisible="1"/>
+                                    <button name="action_open_evidence" type="object" string="Evidence" icon="fa-paperclip"/>
+                                    <button name="action_generate_ncr" type="object" string="Generate NCR"
+                                            icon="fa-flag" invisible="result != 'non_conformity' or ncr_id" groups="iso_compliance.group_iso_auditor"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_iso_audit_line_evidence_form" model="ir.ui.view">
+        <field name="name">iso.audit.line.evidence.form</field>
+        <field name="model">iso.audit.line</field>
+        <field name="arch" type="xml">
+            <form string="Evidence">
+                <group>
+                    <field name="question" readonly="1"/>
+                    <field name="attachment_ids" widget="many2many_binary" nolabel="1" colspan="2"/>
+                </group>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iso_audit" model="ir.actions.act_window">
+        <field name="name">Audits</field>
+        <field name="res_model">iso.audit</field>
+        <field name="view_mode">list,kanban,calendar,pivot,graph,form</field>
+        <field name="context">{'search_default_group_state': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Schedule your first ISO audit</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_iso_management_review_list" model="ir.ui.view">
+        <field name="name">iso.management.review.list</field>
+        <field name="model">iso.management.review</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="chair_id"/>
+                <field name="next_review_date"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'held'"
+                       decoration-success="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_management_review_form" model="ir.ui.view">
+        <field name="name">iso.management.review.form</field>
+        <field name="model">iso.management.review</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_hold" type="object" string="Hold Meeting" class="oe_highlight" invisible="state != 'draft'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'held'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state == 'draft'" groups="iso_compliance.group_iso_auditor"/>
+                    <button name="action_pull_snapshot" type="object" string="Refresh KPI Snapshot" invisible="state != 'draft'" groups="iso_compliance.group_iso_auditor"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,held,closed"/>
+                </header>
+                <sheet>
+                    <field name="iso_is_locked" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_audit_trail" type="object" class="oe_stat_button" icon="fa-shield"
+                                invisible="not iso_trail_count">
+                            <field name="iso_trail_count" widget="statinfo" string="Audit Trail"/>
+                        </button>
+                        <button name="action_view_action_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="action_task_count" widget="statinfo" string="Follow-up Actions"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="iso_is_locked"/>
+                            <field name="chair_id" readonly="iso_is_locked"/>
+                            <field name="attendee_ids" widget="many2many_tags" readonly="iso_is_locked"/>
+                        </group>
+                        <group>
+                            <field name="next_review_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="KPI Snapshot">
+                            <field name="kpi_snapshot" readonly="iso_is_locked"/>
+                        </page>
+                        <page string="Minutes">
+                            <field name="minutes" placeholder="Discussion, decisions, and inputs/outputs of this review (ISO 9001 clause 9.3)..." readonly="iso_is_locked"/>
+                        </page>
+                        <page string="Follow-up Actions">
+                            <button name="action_create_action_task" type="object" string="Create Action" class="btn-secondary mb-2" groups="iso_compliance.group_iso_auditor"/>
+                            <field name="action_task_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="user_ids" widget="many2many_tags"/>
+                                    <field name="date_deadline"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iso_management_review" model="ir.actions.act_window">
+        <field name="name">Management Reviews</field>
+        <field name="res_model">iso.management.review</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Schedule your first management review meeting</p>
+        </field>
+    </record>
+</odoo>

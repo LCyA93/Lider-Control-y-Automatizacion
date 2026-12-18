@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.iso.compliance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="ISO Compliance" string="ISO Compliance" name="iso_compliance"
+                     groups="iso_compliance.group_iso_manager">
+                    <block title="Quality Management" name="iso_compliance_setting_container">
+                        <setting id="iso_default_standard_setting"
+                                 help="Standard preselected on new audits and checklist templates. ISO 9001:2026 and ISO 9001:2015 are available side by side during the transition period.">
+                            <field name="iso_default_standard"/>
+                        </setting>
+                        <setting id="iso_capa_effectiveness_setting"
+                                 help="Number of days after implementation before a CAPA is due for effectiveness verification">
+                            <field name="iso_capa_effectiveness_days"/>
+                        </setting>
+                        <setting id="iso_document_review_setting"
+                                 help="Default review cycle applied when a controlled document is approved">
+                            <field name="iso_document_review_days"/>
+                        </setting>
+                        <setting id="iso_document_review_alert_setting"
+                                 help="How many days before the review date to send a reminder">
+                            <field name="iso_document_review_alert_days"/>
+                        </setting>
+                        <setting id="iso_complaint_sla_setting"
+                                 help="Default response SLA applied to new customer complaints">
+                            <field name="iso_complaint_sla_hours"/>
+                        </setting>
+                        <setting id="iso_complaint_responsible_setting"
+                                 help="Internal owner of complaints customers submit through the portal (defaults to the first Quality Manager)">
+                            <field name="iso_complaint_responsible_id"/>
+                        </setting>
+                        <setting id="iso_equipment_calibration_alert_setting"
+                                 help="How many days before an equipment's next calibration date to send a reminder">
+                            <field name="iso_equipment_calibration_alert_days"/>
+                        </setting>
+                    </block>
+                    <block title="Record Integrity" name="iso_compliance_integrity_container">
+                        <setting id="iso_disable_record_lock_setting"
+                                 help="Approved documents, closed NCRs/CAPAs, completed audits and closed management reviews are locked against editing (ISO 9001 clause 7.5.3). Tick this only if you must edit them in place.">
+                            <field name="iso_disable_record_lock"/>
+                        </setting>
+                        <setting id="iso_reopen_manager_only_setting"
+                                 help="Restrict reopening closed or finished records to Quality Managers. Closed CAPAs and completed audits always require one.">
+                            <field name="iso_reopen_manager_only"/>
+                        </setting>
+                        <setting id="iso_document_view_only_setting"
+                                 help="Users read controlled documents in the in-browser viewer only: download and print are disabled and only the revision in force can be opened. Quality Managers and users with the &quot;Download Controlled Document Files&quot; right can still download files. Store effective revisions as PDF so they can be displayed.">
+                            <field name="iso_document_view_only"/>
+                        </setting>
+                        <setting id="iso_esign_required_setting"
+                                 help="Approve, verify, close, complete and reopen actions ask for the user's password and a reason, and are recorded as electronic signatures (FDA 21 CFR Part 11 style). The tamper-evident audit trail is always recorded.">
+                            <field name="iso_esign_required"/>
+                            <div class="mt8">
+                                <button name="%(iso_compliance.action_iso_audit_trail)d" type="action"
+                                        string="Open Audit Trail" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_iso_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'iso_compliance'}</field>
+    </record>
+</odoo>
